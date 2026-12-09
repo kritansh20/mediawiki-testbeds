@@ -1,0 +1,10 @@
+{
+	"@metadata": {
+		"authors": [
+			"Aca",
+			"Winston Sung"
+		]
+	},
+	"eventlogging-invalid-json": "Neispravan JSON",
+	"eventlogging-revision-id": "Izmjena $1"
+}

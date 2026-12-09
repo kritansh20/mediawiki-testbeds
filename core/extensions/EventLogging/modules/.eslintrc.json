@@ -1,0 +1,19 @@
+{
+	"root": true,
+	"extends": [
+		"wikimedia/client",
+		"wikimedia/jquery",
+		"wikimedia/mediawiki"
+	],
+	"env": {
+		"commonjs": true
+	},
+	"rules": {
+		"no-redeclare": "warn",
+		"compat/compat": "warn",
+		"yml/no-empty-mapping-value": "warn"
+	},
+	"ignorePatterns": [
+		"lib/metrics-platform/"
+	]
+}

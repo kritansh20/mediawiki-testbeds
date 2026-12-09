@@ -1,0 +1,56 @@
+--- a/includes/Actions/InfoAction.php
++++ b/includes/Actions/InfoAction.php
+@@ -888,6 +888,7 @@
+ 					->select( 'COUNT(*)' )
+ 					->from( 'revision' )
+ 					->where( [ 'rev_page' => $id ] )
++					->andWhere( $dbr->expr( 'rev_parent_id', '>', 0 ) )
+ 					->caller( $fname )
+ 					->fetchField();
+ 				$result['edits'] = $edits;
+--- a/includes/Parser/Parser.php
++++ b/includes/Parser/Parser.php
+@@ -5933,9 +5933,8 @@
+ 				$outText .= $newText . "\n\n";
+ 			}
+ 
+-			while ( $node ) {
++			for ( $node = $node?->getNextSibling(); $node; $node = $node->getNextSibling() ) {
+ 				$outText .= $frame->expand( $node, PPFrame::RECOVER_ORIG );
+-				$node = $node->getNextSibling();
+ 			}
+ 		}
+ 
+--- a/includes/Specials/SpecialMovePage.php
++++ b/includes/Specials/SpecialMovePage.php
+@@ -173,7 +173,7 @@
+ 		$def = !$isSubmit;
+ 		$this->moveTalk = $request->getBool( 'wpMovetalk', $def );
+ 		$this->fixRedirects = $request->getBool( 'wpFixRedirects', $def );
+-		$this->leaveRedirect = $request->getBool( 'wpLeaveRedirect', $def );
++		$this->leaveRedirect = $request->getBool( 'wpLeaveRedirect', true );
+ 		// T222953: Tick the "move subpages" box by default
+ 		$this->moveSubpages = $request->getBool( 'wpMovesubpages', $def );
+ 		$this->deleteAndMove = $request->getBool( 'wpDeleteAndMove' );
+--- a/includes/Specials/SpecialSearch.php
++++ b/includes/Specials/SpecialSearch.php
+@@ -255,7 +255,7 @@
+ 			}
+ 			$this->namespaces = $nslist;
+ 		} elseif ( $profile === 'advanced' ) {
+-			$this->namespaces = $nslist;
++			$this->namespaces = array_values( array_unique( array_merge( $profiles['default']['namespaces'], $nslist ) ) );
+ 		} elseif ( isset( $profiles[$profile]['namespaces'] ) ) {
+ 			$this->namespaces = $profiles[$profile]['namespaces'];
+ 		} else {
+--- a/includes/Watchlist/WatchlistManager.php
++++ b/includes/Watchlist/WatchlistManager.php
+@@ -371,7 +371,7 @@
+ 		if ( $this->hookRunner->onWatchArticle( $userIdentity, $wikiPage, $status, $expiry ) ) {
+ 			$status = StatusValue::newGood();
+ 			$this->watchedItemStore->addWatch( $userIdentity, $this->getSubjectPage( $title ), $expiry );
+-			if ( $this->nsInfo->canHaveTalkPage( $title ) ) {
++			if ( $this->nsInfo->isTalk( $title->getNamespace() ) ) {
+ 				$this->watchedItemStore->addWatch( $userIdentity, $this->getTalkPage( $title ), $expiry );
+ 			}
+ 			$this->hookRunner->onWatchArticleComplete( $userIdentity, $wikiPage );
