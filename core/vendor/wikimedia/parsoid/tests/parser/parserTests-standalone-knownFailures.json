@@ -1,0 +1,1122 @@
+{
+    "0. includeonly around the entire attribute": {
+        "html2wt": "<span id=\"v2\">bar</span>\n"
+    },
+    "1. Entities and nowikis inside templated attributes should be handled correctly": {
+        "wt2html": "<div style=\"background:#f9f9f9;\" about=\"#mwt3\" typeof=\"mw:ExpandedAttrs\" data-parsoid='{\"stx\":\"html\",\"dsr\":[0,57,48,6]}' data-mw='{\"attribs\":[[{\"txt\":\"style\",\"html\":\"&lt;span about=\\\"#mwt1\\\" typeof=\\\"mw:Transclusion\\\" data-parsoid=&apos;{\\\"pi\\\":[[{\\\"k\\\":\\\"1\\\"}]],\\\"dsr\\\":[5,47,null,null]}&apos; data-mw=&apos;{\\\"parts\\\":[{\\\"template\\\":{\\\"target\\\":{\\\"wt\\\":\\\"1x\\\",\\\"href\\\":\\\"./Template:1x\\\"},\\\"params\\\":{\\\"1\\\":{\\\"wt\\\":\\\"style{{=}}\\\\\\\"background:&amp;amp;#35;f9f9f9;\\\\\\\"\\\"}},\\\"i\\\":0}}]}&apos;>style=\\\"background:&lt;/span>&lt;span typeof=\\\"mw:Entity\\\" about=\\\"#mwt1\\\">#&lt;/span>&lt;span about=\\\"#mwt1\\\">f9f9f9;\\\"&lt;/span>\"},{\"html\":\"\"}]]}'>foo</div>",
+        "html2html": "<div style=\"background:#f9f9f9;\" about=\"#mwt3\" typeof=\"mw:ExpandedAttrs\" data-parsoid='{\"stx\":\"html\",\"dsr\":[0,57,48,6]}' data-mw='{\"attribs\":[[{\"txt\":\"style\",\"html\":\"&lt;span about=\\\"#mwt1\\\" typeof=\\\"mw:Transclusion\\\" data-parsoid=&apos;{\\\"pi\\\":[[{\\\"k\\\":\\\"1\\\"}]],\\\"dsr\\\":[5,47,null,null]}&apos; data-mw=&apos;{\\\"parts\\\":[{\\\"template\\\":{\\\"target\\\":{\\\"wt\\\":\\\"1x\\\",\\\"href\\\":\\\"./Template:1x\\\"},\\\"params\\\":{\\\"1\\\":{\\\"wt\\\":\\\"style{{=}}\\\\\\\"background:&amp;amp;#35;f9f9f9;\\\\\\\"\\\"}},\\\"i\\\":0}}]}&apos;>style=\\\"background:&lt;/span>&lt;span typeof=\\\"mw:Entity\\\" about=\\\"#mwt1\\\">#&lt;/span>&lt;span about=\\\"#mwt1\\\">f9f9f9;\\\"&lt;/span>\"},{\"html\":\"\"}]]}'>foo</div>"
+    },
+    "1. Lists with start-of-line-transparent tokens before bullets: Comments": {
+        "html2wt": "* foo\n* <!--cmt-->bar\n<!--cmt-->* baz"
+    },
+    "1. Nested mixed wikitext and html list": {
+        "html2wt": "* hi\n* <ul><li>ho</li></ul>\n* hi\n** ho\n"
+    },
+    "1. Template wrapping shouldn't ignore fostered content": {
+        "wt2wt": "\nhiho\n{|\n{{tr}}\n{{1x|\n}}\n\nhiho\n|}",
+        "selser [2,4]": "12aq8e6\n\n\n\n1jsmwag",
+        "selser [[2],0]": "em1p42\n\nhiho\n{|\n{{tr}}\n{{1x|\n}}\n\nhiho",
+        "selser [0,[4,0]]": "{|<!--g1bk35-->\n{{tr}}\n{{1x|\n}}\n\nhiho\n|}",
+        "selser [2,[3,0]]": "1uq4e67\n\n{|\n{{tr}}\n{{1x|\n}}\n\nhiho\n|}",
+        "selser [2,[2,0]]": "tq9px4\n\n{|<!--ityqtj-->\n{{tr}}\n{{1x|\n}}\n\nhiho\n|}",
+        "selser [4,0]": "xgjdon\n{|\n{{tr}}\n{{1x|\n}}\n\nhiho",
+        "selser [2,2]": "tcvl39\n\n\n\ndky0ja\n{|\n{{tr}}\n{{1x|\n}}\n\nhiho",
+        "selser [2,0]": "1fb5hmu\n\n{|\n{{tr}}\n{{1x|\n}}\n\nhiho",
+        "selser [3,0]": "{|\n{{tr}}\n{{1x|\n}}\n\nhiho",
+        "selser [2,1]": "taa2fs\n\n{| data-foobar=\"l73o9o\"\n{{tr}}\n{{1x|\n}}\n\nhiho\n|}"
+    },
+    "1. includeonly in html attr key": {
+        "html2wt": "<span id=\"foo\">bar</span>\n"
+    },
+    "2. Ensure fostered text content is wrapped in element nodes (traps regressions around fostered marker on the element getting lost)": {
+        "wt2wt": "<nowiki>||</nowiki> <nowiki>||</nowiki>\n<table>\n<tr><td> a\n</table>",
+        "selser [0,3]": "",
+        "selser [1,2]": "<nowiki>||</nowiki> <nowiki>||</nowiki>\n\n1b9dhj9<table>\n<tr> || ||\n<td> a\n</table>",
+        "selser [3,2]": "8ukujn<table>\n<tr> || ||\n<td> a\n</table>",
+        "selser [0,4]": "\n\n17arlwg",
+        "selser [0,2]": "\n\ncib4me<table>\n<tr> || ||\n<td> a\n</table>",
+        "selser [2,3]": "16r8fmz\n\n",
+        "selser [[4],2]": "1vjq62d\n\n1thr1dd<table>\n<tr> || ||\n<td> a\n</table>",
+        "selser [[4],[3,2]]": "o7q8qc<table><!--meualm--><tr> || ||\n<td> a\n</table>",
+        "selser [2,[0,2]]": "qokki6\n\n<table>\n<!--660syz--><tr> || ||\n<td> a\n</table>",
+        "selser [[3],[3,1]]": "<table><tr> || ||\n<td> a\n</table>",
+        "selser [0,[3,0]]": "<table><tr> || ||\n<td> a\n</table>",
+        "selser [[4],1]": "xui722<table data-foobar=\"10ikk0v\">\n<tr> || ||\n<td> a\n</table>",
+        "selser [1,[2,0]]": "<nowiki>||</nowiki> <nowiki>||</nowiki>\n<table><!--1ltoszy-->\n<tr> || ||\n<td> a\n</table>",
+        "selser [2,[0,[3]]]": "rltcpa\n\n<table>\n</table>",
+        "selser [[4],[4,2]]": "695dyy<table><!--a592r9--><!--tunxvk--><tr> || ||\n<td> a\n</table>",
+        "selser [[2],[0,[[[2]]]]]": "rsud82 || ||\n<table>\n<tr><td> 1a3cvg2 a\n</table>"
+    },
+    "2. List embedded in a formatting tag in a misnested way": {
+        "html2html": "<p data-parsoid='{\"dsr\":[0,7,0,0]}'><small data-parsoid='{\"stx\":\"html\",\"autoInsertedEnd\":true,\"dsr\":[0,7,7,0]}'></small></p>\n\n<ul data-parsoid='{\"dsr\":[9,24,0,0]}'><li data-parsoid='{\"dsr\":[9,12,1,0]}'><small data-parsoid='{\"stx\":\"html\",\"autoInsertedStart\":true,\"autoInsertedEnd\":true,\"dsr\":[10,12,0,0]}'> a</small></li>\n<li data-parsoid='{\"dsr\":[13,24,1,0]}'><small data-parsoid='{\"stx\":\"html\",\"autoInsertedStart\":true,\"dsr\":[14,24,0,8]}'> b</small></li></ul>",
+        "html2wt": "<small>\n\n* a\n* b</small>"
+    },
+    "2. Lists with start-of-line-transparent tokens before bullets: Template close": {
+        "wt2html": "<ul about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"dsr\":[0,16,0,0],\"firstWikitextNode\":\"UL\",\"pi\":[[{\"k\":\"1\"}]]}' data-mw='{\"parts\":[\"*foo \",{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"bar\\n\"}},\"i\":0}}]}'><li>foo bar</li></ul><span about=\"#mwt1\">\n</span><p data-parsoid='{\"dsr\":[16,20,0,0]}'>*baz</p>",
+        "html2html": "<ul about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"dsr\":[0,16,0,0],\"firstWikitextNode\":\"UL\",\"pi\":[[{\"k\":\"1\"}]]}' data-mw='{\"parts\":[\"*foo \",{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"bar\\n\"}},\"i\":0}}]}'><li>foo bar</li></ul><span about=\"#mwt1\">\n</span>",
+        "html2wt": "*foo {{1x|bar\n}}",
+        "selser [0,0,2]": "*foo {{1x|bar\n}}ge6ryx\n\n*baz"
+    },
+    "2. Nested mixed wikitext and html list (incompatible)": {
+        "html2wt": "; hi\n: {{1x|<li>ho</li>}}"
+    },
+    "2. T400845: Dom/Handlers/CleanUp.php: Added mw:DisplaySpace spaces removal": {
+        "selser [3,3,[1,0,0,0,[4],2,1,2,3,0,4,3,1],4,[2],3,0]": "*%\n*&nbsp;%\n*swr1pi\n* lsg9kh\n*&nbsp;%\n* qafa6r\n* mmozjh\n*%\n1x7x7pi\n 13b49po  % pre 1\n\n''' % BOLD '''"
+    },
+    "2. Template wrapping shouldn't ignore fostered content": {
+        "wt2wt": "\nhiho\n{|\n{{tr}}\n{{1x|\n }}\n\nhiho\n|}",
+        "selser [2,[3,0]]": "7r98ao\n\n{|\n{{tr}}\n{{1x|\n }}\n\nhiho\n|}",
+        "selser [[3],0]": "{|\n{{tr}}\n{{1x|\n }}\n\nhiho",
+        "selser [0,2]": "\n\nzdnz78\n{|\n{{tr}}\n{{1x|\n }}\n\nhiho",
+        "selser [[2],2]": "mkczsa\n\nhiho\n\ntuwhmn\n{|\n{{tr}}\n{{1x|\n }}\n\nhiho",
+        "selser [[4],0]": "1vsoxut\n{|\n{{tr}}\n{{1x|\n }}\n\nhiho",
+        "selser [0,[4,0]]": "{|<!--iqf0bj-->\n{{tr}}\n{{1x|\n }}\n\nhiho\n|}",
+        "selser [2,1]": "1xqx39b\n\n{| data-foobar=\"vh6l68\"\n{{tr}}\n{{1x|\n }}\n\nhiho\n|}",
+        "selser [0,1]": "{| data-foobar=\"a0zlmn\"\n{{tr}}\n{{1x|\n }}\n\nhiho\n|}",
+        "selser [2,0]": "1j06got\n\n{|\n{{tr}}\n{{1x|\n }}\n\nhiho"
+    },
+    "2. includeonly in html attr value": {
+        "wt2html": "<p data-parsoid='{\"dsr\":[0,155,0,0]}'><span id=\"v1\" about=\"#mwt1\" typeof=\"mw:ExpandedAttrs\" data-parsoid='{\"stx\":\"html\",\"a\":{\"id\":\"v1\"},\"sa\":{\"id\":\"&lt;noinclude>v1&lt;/noinclude>&lt;includeonly>v2&lt;/includeonly>\"},\"dsr\":[0,76,66,7]}' data-mw='{\"attribs\":[[{\"txt\":\"id\"},{\"html\":\"&lt;meta typeof=\\\"mw:Includes/NoInclude\\\" data-parsoid=&apos;{\\\"src\\\":\\\"&amp;lt;noinclude>\\\",\\\"dsr\\\":[10,21,null,null]}&apos;/>v1&lt;meta typeof=\\\"mw:Includes/NoInclude/End\\\" data-parsoid=&apos;{\\\"src\\\":\\\"&amp;lt;/noinclude>\\\",\\\"dsr\\\":[23,35,null,null]}&apos;/>&lt;meta typeof=\\\"mw:Includes/IncludeOnly\\\" data-parsoid=&apos;{\\\"dsr\\\":[35,64,null,null]}&apos; data-mw=&apos;{\\\"src\\\":\\\"&amp;lt;includeonly>v2&amp;lt;/includeonly>\\\"}&apos;/>&lt;meta typeof=\\\"mw:Includes/IncludeOnly/End\\\" data-parsoid=&apos;{\\\"src\\\":\\\"\\\",\\\"dsr\\\":[64,64,null,null]}&apos;/>\"}]]}'>bar</span>\n<span id='\"v1\"' about=\"#mwt2\" typeof=\"mw:ExpandedAttrs\" data-parsoid='{\"stx\":\"html\",\"a\":{\"id\":\"\\\"v1\\\"\"},\"sa\":{\"id\":\"&lt;noinclude>\\\"v1\\\"&lt;/noinclude>&lt;includeonly>\\\"v2\\\"&lt;/includeonly>\"},\"dsr\":[77,155,68,7]}' data-mw='{\"attribs\":[[{\"txt\":\"id\"},{\"html\":\"&lt;meta typeof=\\\"mw:Includes/NoInclude\\\" data-parsoid=&apos;{\\\"src\\\":\\\"&amp;lt;noinclude>\\\",\\\"dsr\\\":[86,97,null,null]}&apos;/>\\\"v1\\\"&lt;meta typeof=\\\"mw:Includes/NoInclude/End\\\" data-parsoid=&apos;{\\\"src\\\":\\\"&amp;lt;/noinclude>\\\",\\\"dsr\\\":[101,113,null,null]}&apos;/>&lt;meta typeof=\\\"mw:Includes/IncludeOnly\\\" data-parsoid=&apos;{\\\"dsr\\\":[113,144,null,null]}&apos; data-mw=&apos;{\\\"src\\\":\\\"&amp;lt;includeonly>\\\\\\\"v2\\\\\\\"&amp;lt;/includeonly>\\\"}&apos;/>&lt;meta typeof=\\\"mw:Includes/IncludeOnly/End\\\" data-parsoid=&apos;{\\\"src\\\":\\\"\\\",\\\"dsr\\\":[144,144,null,null]}&apos;/>\"}]]}'>bar</span></p>",
+        "wt2wt": "<span id=\"<noinclude>v1</noinclude><includeonly>v2</includeonly>\">bar</span>\n<span id=\"<noinclude>&quot;v1&quot;</noinclude><includeonly>&quot;v2&quot;</includeonly>\">bar</span>",
+        "html2wt": "<span id=\"v1\">bar</span>\n<span id=\"v1\">bar</span>\n",
+        "selser [[[4],0,2]]": "<span id=\"<noinclude>v1</noinclude><includeonly>v2</includeonly>\">1j63266</span>\n1u6q5h5<span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>bar</span>",
+        "selser [[0,3,[2]]]": "<span id=\"<noinclude>v1</noinclude><includeonly>v2</includeonly>\">bar</span><span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>vznaa7bar</span>",
+        "selser [[4,2,[4]]]": "cjvpt61oh3xt0\n<span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>1yud70z</span>",
+        "selser [[1,0,[2]]]": "<span id=\"<noinclude>v1</noinclude><includeonly>v2</includeonly>\" data-foobar=\"1oa66c2\">bar</span>\n<span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>1hzfqd3bar</span>",
+        "selser [[[4],4,0]]": "<span id=\"<noinclude>v1</noinclude><includeonly>v2</includeonly>\">40cz3h</span>o3mbh9<span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>bar</span>",
+        "selser [[2,0,0]]": "j3euzy<span id=\"<noinclude>v1</noinclude><includeonly>v2</includeonly>\">bar</span>\n<span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>bar</span>",
+        "selser [[2,0,[2]]]": "16p1syu<span id=\"<noinclude>v1</noinclude><includeonly>v2</includeonly>\">bar</span>\n<span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>34ckg5bar</span>",
+        "selser [2]": "17o3hyu\n\n<span id=\"<noinclude>v1</noinclude><includeonly>v2</includeonly>\">bar</span>\n<span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>bar</span>",
+        "selser [[4,2,0]]": "fi8bu6143igeh\n<span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>bar</span>",
+        "selser [[2,2,2]]": "19tx1ap<span id=\"<noinclude>v1</noinclude><includeonly>v2</includeonly>\">bar</span>yzwmlm\nk9fwvx<span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>bar</span>",
+        "selser [[4,2,[2]]]": "lvcfxg1k1zibr\n<span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>116v95xbar</span>",
+        "selser [1]": "<span id=\"<noinclude>v1</noinclude><includeonly>v2</includeonly>\">bar</span>\n<span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>bar</span>",
+        "selser [[3,0,0]]": "\n<span id=<noinclude>\"v1\"</noinclude><includeonly>\"v2\"</includeonly>>bar</span>"
+    },
+    "3. includeonly in part of an attr value": {
+        "html2wt": "<span style=\"color:red;\">bar</span>\n"
+    },
+    "4. includeonly in table attributes": {
+        "wt2html": "<table data-parsoid='{\"dsr\":[0,77,2,2]}'>\n<tbody data-parsoid='{\"dsr\":[3,75,0,0]}'><tr about=\"#mwt1\" typeof=\"mw:ExpandedAttrs\" class=\"mw-empty-elt\" data-parsoid='{\"startTagSrc\":\"|-\",\"a\":{\"&lt;noinclude>\":null},\"sa\":{\"&lt;noinclude>\":\"\"},\"dsr\":[3,17,14,0]}' data-mw='{\"attribs\":[[{\"txt\":\"\",\"html\":\"&lt;meta typeof=\\\"mw:Includes/NoInclude\\\" data-parsoid=&apos;{\\\"src\\\":\\\"&amp;lt;noinclude>\\\",\\\"dsr\\\":[6,17,null,null]}&apos;/>\"},{\"html\":\"\"}]]}'></tr>\n<tr data-parsoid='{\"startTagSrc\":\"|-\",\"dsr\":[18,36,2,0]}'>\n<td data-parsoid='{\"dsr\":[21,36,1,0]}'>a\n<meta typeof=\"mw:Includes/NoInclude/End\" data-parsoid='{\"src\":\"&lt;/noinclude>\",\"dsr\":[24,36,null,null]}'/></td></tr>\n<tr about=\"#mwt2\" typeof=\"mw:ExpandedAttrs\" class=\"mw-empty-elt\" data-parsoid='{\"startTagSrc\":\"|-\",\"a\":{\"&lt;includeonly>\\n|-\\n|b\\n&lt;/includeonly>\":null},\"sa\":{\"&lt;includeonly>\\n|-\\n|b\\n&lt;/includeonly>\":\"\"},\"dsr\":[37,74,37,0]}' data-mw='{\"attribs\":[[{\"txt\":\"\",\"html\":\"&lt;meta typeof=\\\"mw:Includes/IncludeOnly\\\" data-parsoid=&apos;{\\\"dsr\\\":[40,74,null,null]}&apos; data-mw=&apos;{\\\"src\\\":\\\"&amp;lt;includeonly>\\\\n|-\\\\n|b\\\\n&amp;lt;/includeonly>\\\"}&apos;/>&lt;meta typeof=\\\"mw:Includes/IncludeOnly/End\\\" data-parsoid=&apos;{\\\"src\\\":\\\"\\\",\\\"dsr\\\":[74,74,null,null]}&apos;/>\"},{\"html\":\"\"}]]}'></tr>\n</tbody></table>",
+        "html2wt": "{|\n|a\n|}"
+    },
+    "8. Encapsulate foster-parented transclusion content": {
+        "wt2wt": "{{1x|a\n}}\n{|{{1x|style='color:red'}}\n|-\n|b\n|}"
+    },
+    "<br> to <br />": {
+        "html2html": "<p data-parsoid='{\"dsr\":[0,3,0,0]}'>123</p>\n",
+        "html2wt": "123\n"
+    },
+    "<includeonly> and <noinclude> being included": {
+        "html2wt": "Foobar\n"
+    },
+    "<onlyinclude> on a page": {
+        "html2wt": "Foobar\n"
+    },
+    "<wbr> is valid wikitext (T54468)": {
+        "html2wt": "<wbr />\n"
+    },
+    "Accept empty attributes in th-cells": {
+        "html2wt": "{|\n!foo\n!bar\n|}"
+    },
+    "Accept empty td cell attribute": {
+        "html2wt": "{|\n| align=\"center\" |foo\n|\n|}"
+    },
+    "Attribute test: unquoted but illegal value (hash)": {
+        "wt2wt": "<font color=\"#x\">foo</font>",
+        "html2wt": "<font color=\"#x\">foo</font>\n",
+        "selser [[2]]": "4p94qb<font color=#x>foo</font>",
+        "selser [1]": "<font color=#x>foo</font>",
+        "selser [2]": "1t5s407\n\n<font color=#x>foo</font>",
+        "selser [[[2]]]": "<font color=#x>1hva2gnfoo</font>",
+        "selser [[[3]]]": "<font color=#x></font>",
+        "selser [[[4]]]": "<font color=#x>1wi04hg</font>"
+    },
+    "Bail on table cell attribute parsing on wikilink": {
+        "wt2wt": "{|\n|testing [[one|two]]<nowiki> |three</nowiki>||four\n| testing one two |three||four\n|testing=\"[[one|two]]<nowiki>\" |three</nowiki>||four\n|}",
+        "html2html": "<table data-parsoid='{\"dsr\":[0,140,2,2]}'>\n<tbody data-parsoid='{\"dsr\":[3,138,0,0]}'><tr data-parsoid='{\"autoInsertedStart\":true,\"dsr\":[3,137,0,0]}'><td data-parsoid='{\"dsr\":[3,47,1,0]}'>testing <a rel=\"mw:WikiLink\" href=\"./One\" title=\"One\" data-parsoid='{\"stx\":\"piped\",\"a\":{\"href\":\"./One\"},\"sa\":{\"href\":\"one\"},\"dsr\":[12,23,6,2]}'>two</a><span typeof=\"mw:Nowiki\" data-parsoid='{\"dsr\":[23,47,8,9]}'> |three</span></td><td data-parsoid='{\"stx\":\"row\",\"dsr\":[47,53,2,0]}'>four</td>\n<td data-parsoid='{\"a\":{\"testing\":null,\"one\":null,\"two\":null},\"sa\":{\"testing\":\"\",\"one\":\"\",\"two\":\"\"},\"dsr\":[54,78,19,0]}'>three</td><td data-parsoid='{\"stx\":\"row\",\"dsr\":[78,84,2,0]}'>four</td>\n<td data-parsoid='{\"dsr\":[85,131,1,0]}'>testing=\"<a rel=\"mw:WikiLink\" href=\"./One\" title=\"One\" data-parsoid='{\"stx\":\"piped\",\"a\":{\"href\":\"./One\"},\"sa\":{\"href\":\"one\"},\"dsr\":[95,106,6,2]}'>two</a><span typeof=\"mw:Nowiki\" data-parsoid='{\"dsr\":[106,131,8,9]}'>\" |three</span></td><td data-parsoid='{\"stx\":\"row\",\"dsr\":[131,137,2,0]}'>four</td></tr>\n</tbody></table>",
+        "html2wt": "{|\n|testing [[one|two]]<nowiki> |three</nowiki>||four\n| testing one two |three||four\n|testing=\"[[one|two]]<nowiki>\" |three</nowiki>||four\n|}",
+        "selser [[3,1]]": "{|\n|testing [[one|two]] |three||four\n|testing one two |three||four\n|testing=\"[[one|two]]\" |three||four\n|}",
+        "selser [[3,[2,0]]]": "{|<!--xb8p09-->\n|testing [[one|two]] |three||four\n|testing one two |three||four\n|testing=\"[[one|two]]\" |three||four\n|}",
+        "selser [2]": "hgisit\n{|\n|testing [[one|two]] |three||four\n|testing one two |three||four\n|testing=\"[[one|two]]\" |three||four\n|}",
+        "selser [[0,2]]": "{|\n<!--s1ac4r-->|testing [[one|two]] |three||four\n|testing one two |three||four\n|testing=\"[[one|two]]\" |three||four\n|}",
+        "selser [1]": "{| data-foobar=\"m6t5pu\"\n|testing [[one|two]] |three||four\n|testing one two |three||four\n|testing=\"[[one|two]]\" |three||four\n|}",
+        "selser [[4,[[1,[4],2,[3],[4],3,[2,1,0],0],3]]]": "{|<!--15jn3oo-->\n| data-foobar=\"1dpsv1f\" |testing [[one|two]] |three||shmm44\n|1a9hxti\n| testing one two | ||u4sv1d\n|7kwa0etesting=\"[[one|two]]<nowiki>\" |three</nowiki>||four\n|}",
+        "selser [[3,2]]": "{|<!--1bcn9tp-->\n|testing [[one|two]] |three||four\n|testing one two |three||four\n|testing=\"[[one|two]]\" |three||four\n|}",
+        "selser [[4,[[0,2,0,4,3,0,[2,0,3],4],2]]]": "{|<!--ucy21x-->\n|testing [[one|two]] |three\n|1sw2rre||four\n|lmqy2j\n|203rzetesting=\"[[one|two]]\n|1boms42<!--cy3v8j-->\n|}",
+        "selser [[0,[2,2]]]": "{|\n<!--1a5ha30-->|testing [[one|two]] |three||four\n|testing one two |three||four\n|testing=\"[[one|two]]\" |three||four<!--1xb2qs8-->\n|}",
+        "selser [[0,1]]": "{|\n|testing [[one|two]] |three||four\n|testing one two |three||four\n|testing=\"[[one|two]]\" |three||four\n|}",
+        "selser [[2,2]]": "{|<!--1ya6ph8-->\n<!--wmgbkt-->|testing [[one|two]] |three||four\n|testing one two |three||four\n|testing=\"[[one|two]]\" |three||four\n|}",
+        "selser [[0,[1,0]]]": "{|\n|- data-foobar=\"cfg78y\"\n|testing [[one|two]] |three||four\n|testing one two |three||four\n|testing=\"[[one|two]]\" |three||four\n|}",
+        "selser [[0,[[2,0,0,[3],3,0,3,0],4]]]": "{|\n|6oy5gu\n|testing [[one|two]] |three||four\n|testing one two | \n|four<!--1xkfpb6-->\n|}"
+    },
+    "Bare pipe character from a template (T54363)": {
+        "html2wt": "|\n"
+    },
+    "Case insensitivity of parser functions for non-ASCII characters (T10143)": {
+        "html2wt": "Ěščř\nĚščř\něščř\něščř\něščř\něščř\nĚŠČŘ\nĚŠČŘ\n"
+    },
+    "Common list": {
+        "html2wt": "* Common list\n* item 2\n* item 3"
+    },
+    "Confirm that 'apos' named character reference doesn't make it to output (not legal in HTML 4)": {
+        "html2wt": "Text's been normalized?\n"
+    },
+    "Correct handling of <td>, <tr> (T8171)": {
+        "html2wt": "{|  \n    | Some tabular data\n    | More tabular data ...\n    | And yet som tabular data  \n|}",
+        "selser [[0,[[0,0,0,[4],4,0,3],0]]]": "<table>\n  <tr>\n    <td> Some tabular data</td>\n    <td> pa70ih</td><td>ewy9pe</td><td> And yet som tabular data</td></tr>\n</table>",
+        "selser [[4,[[4,1,0,[2],0,[4],3],2]]]": "<table><!--1c9p8ag--><tr><td>8f9cr6</td><td data-foobar=\"trdzwz\"> Some tabular data</td>\n    <td> 10bfmus More tabular data ...</td>\n    <td> brkgdj</td></tr><!--1s1b0su-->\n</table>",
+        "selser [[2,[[3,[2],4,[3],3,[4],0],3]]]": "<table><!--kic9hg-->\n  <tr><td> 5jp55q Some tabular data</td><td>zxz05u</td><td></td><td> 1l2mrts</td>\n  </tr>\n</table>"
+    },
+    "DIV IN UPPERCASE": {
+        "wt2wt": "<DIV id=\"x\">HTML ROCKS</DIV>",
+        "html2wt": "<div id=\"x\">HTML ROCKS</div>",
+        "selser [2]": "pdj6w1<DIV ID=\"x\">HTML ROCKS</DIV>",
+        "selser [[2]]": "<DIV ID=\"x\">tde5ezHTML ROCKS</DIV>",
+        "selser [[4]]": "<DIV ID=\"x\">1ntl0vu</DIV>",
+        "selser [[3]]": "<DIV ID=\"x\"></DIV>"
+    },
+    "Dir parser function (invalid code)": {
+        "metadata": ""
+    },
+    "Don't fall for the self-closing div": {
+        "wt2wt": "<div>hello world</div>",
+        "html2wt": "<div>hello world</div>",
+        "selser [[4]]": "<div>3bqvzz</div/>",
+        "selser [[3]]": "<div></div/>",
+        "selser [2]": "12umu83<div>hello world</div/>",
+        "selser [[2]]": "<div>1c5s34thello world</div/>"
+    },
+    "Empty LI (T49673)": {
+        "wt2wt": "*a\n*\n*\n*b",
+        "html2wt": "* a\n*\n*\n* b",
+        "selser [1]": "*a\n* \n*\n*b",
+        "selser [[0,4,2,0,0,4,3]]": "*a\n* 1e4qfs2\n* 4mb816\n* \n*\n* 8x7hb9",
+        "selser [[2,0,0,3,0,2,[2]]]": "* 65v4jt\n*a\n* \n*\n* faupxr\n*ky9hbbb",
+        "selser [[0,2,0,0,1,2,[2]]]": "*a\n* 1k486vt\n* \n*\n* 1xmr7e0\n*16s6j1gb",
+        "selser [2]": "1ei47dn\n*a\n* \n*\n*b",
+        "selser [[3,0,0,4,0,0,0]]": "* \n* 41ayue\n*\n*b",
+        "selser [[0,2,2,2,0,4,0]]": "*a\n* mfrkd9\n* 13dow6x\n* \n* w2eup1\n*\n* petpa8\n*b",
+        "selser [[0,2,0,2,0,2,1]]": "*a\n* ip7ko3\n* \n* 4yowy5\n*\n* 310ii7\n*b",
+        "selser [[0,2,0,0,4,0,0]]": "*a\n* 1xdkv8p\n* \n* b38u28\n*b",
+        "selser [[3,2,0,0,0,4,2]]": "* 1e64d2u\n* \n*\n* 16l2rkw\n* 1azuhc\n*b",
+        "selser [[[3],0,0,0,0,4,2]]": "*\n* \n*\n* 15pcaxr\n* 1sf1nsf\n*b",
+        "selser [[0,4,2,4,0,4,[4]]]": "*a\n* f55lvy\n* x7e1m9\n* \n* s7jsjj\n*\n* 13f4m7h\n*9tz76v"
+    },
+    "Empty TD followed by TD with tpl-generated attribute": {
+        "wt2wt": "{|\n|-\n|\n| {{1x|style='color:red'}} |foo\n|}",
+        "html2wt": "{|\n|\n|foo\n|}",
+        "selser [1]": "{| data-foobar=\"h5cb1o\"\n|-\n|\n|{{1x|style='color:red'}}|foo\n|}",
+        "selser [2]": "204y7q\n{|\n|-\n|\n|{{1x|style='color:red'}}|foo\n|}",
+        "selser [[0,[[2,0,0,0],0]]]": "{|\n|-\n|hssbe0\n|\n|{{1x|style='color:red'}}|foo\n|}",
+        "selser [[0,[1,4]]]": "{|\n|- data-foobar=\"16febr0\"\n|\n|{{1x|style='color:red'}}|foo<!--1fw320c-->\n|}",
+        "selser [[0,2]]": "{|\n<!--17w8mfe-->|-\n|\n|{{1x|style='color:red'}}|foo\n|}",
+        "selser [[4,2]]": "{|<!--1r5l00v--><!--n467mo-->\n|-\n|\n|{{1x|style='color:red'}}|foo\n|}",
+        "selser [[4,[2,0]]]": "{|<!--m5h5v1--><!--1kdmhei-->\n|-\n|\n|{{1x|style='color:red'}}|foo\n|}",
+        "selser [[0,1]]": "{|\n|-\n|\n|{{1x|style='color:red'}}|foo\n|}",
+        "selser [[3,[[0,2,0,0],2]]]": "{|\n|-\n|bqbnlp\n|\n|{{1x|style='color:red'}}|foo<!--1rteuuo-->\n|}",
+        "selser [[4,1]]": "{|<!--95fu82-->\n|-\n|\n|{{1x|style='color:red'}}|foo\n|}"
+    },
+    "Empty attribute crash test single-quotes (T4067)": {
+        "wt2wt": "<font color=\"\">foo</font>",
+        "html2wt": "<font color=\"\">foo</font>\n",
+        "selser [1]": "<font color=''>foo</font>",
+        "selser [2]": "8qlka6\n\n<font color=''>foo</font>",
+        "selser [[[4]]]": "<font color=''>xdaycm</font>",
+        "selser [[2]]": "knc6p1<font color=''>foo</font>",
+        "selser [[[3]]]": "<font color=''></font>",
+        "selser [[[2]]]": "<font color=''>1ug2z4vfoo</font>"
+    },
+    "Expansion of multi-line templates in attribute values (T8255 check 2)": {
+        "html2wt": "<div style=\"background: \n#00FF00\">-</div>"
+    },
+    "Failing to transform badly formed HTML into correct XHTML": {
+        "html2html": "\n<p data-parsoid='{\"autoInsertedEnd\":true,\"dsr\":[1,2,0,0]}'>\n<br data-parsoid='{\"dsr\":[2,2,0,0]}'/></p>\n",
+        "html2wt": "\n\n\n"
+    },
+    "HTML bullet list, closed tags (T7497)": {
+        "selser [[4,[3],3,0,3]]": "<ul><li>1a9n41r</li><li></li>\n<li>Two</li></ul>",
+        "selser [[4,[2],3,0,0]]": "<ul><li>eoh8fa</li><li>t6txntOne</li>\n<li>Two</li>\n</ul>"
+    },
+    "HTML multiple attributes correction": {
+        "wt2wt": "<p class=\"awesome\">Awesome!</p>",
+        "html2wt": "Awesome!",
+        "selser [2]": "17jezgw<p class=\"error\" class=\"awesome\">Awesome!</p>",
+        "selser [[3]]": "<p class=\"error\" class=\"awesome\"></p>",
+        "selser [[4]]": "<p class=\"error\" class=\"awesome\">1h5lng</p>",
+        "selser [[2]]": "<p class=\"error\" class=\"awesome\">deh48tAwesome!</p>"
+    },
+    "HTML nested bullet list, open tags (T7497)": {
+        "html2wt": "* One\n* Two:\n** Sub-one\n** Sub-two\n"
+    },
+    "HTML nested ordered list, closed tags (T7497)": {
+        "html2wt": "# One\n# Two:\n## Sub-one\n## Sub-two\n"
+    },
+    "HTML nested ordered list, open tags (T7497)": {
+        "html2wt": "# One\n# Two:\n## Sub-one\n## Sub-two\n",
+        "selser [[2,3,4,[2,1],3]]": "<ol><li>1i8pngl</li>\n<li>dbj7yi</li><li>1w4djewTwo:\n<ol data-foobar=\"up9fas\">\n<li>Sub-one\n<li>Sub-two\n</ol>\n</ol>"
+    },
+    "HTML ordered list item with parameters oddity": {
+        "html2html": "<ol data-parsoid='{\"dsr\":[0,5,0,0]}'><li data-parsoid='{\"dsr\":[0,5,1,0,1,0]}'>One</li></ol>\n",
+        "html2wt": "# One\n"
+    },
+    "HTML tag with 'unnecessary' entity encoding in attributes": {
+        "html2wt": "<span title=\"&\">foo</span>\n"
+    },
+    "Handling html with a br self-closing tag": {
+        "wt2wt": "<br title=\"\" />\n<br title=\"\" />\n<br title=\"\">\n<br title=\"bar\" />\n<br title=\"bar\" />\n<br title=\"bar/\">",
+        "html2html": "\n<p data-parsoid='{\"autoInsertedEnd\":true,\"dsr\":[1,2,0,0]}'>\n<br data-parsoid='{\"dsr\":[2,2,0,0]}'/></p>\n",
+        "html2wt": "\n\n\n",
+        "selser [[0,2,2,0,0,3,0,4,0,0,0]]": "<br title />yk0l4q\nnag8u8<br title/>\n<br title/ ><br title=bar />18a7fo<br title=bar/>\n<br title=bar/ >",
+        "selser [2]": "1bhw13d\n\n<br title />\n<br title/>\n<br title/ >\n<br title=bar />\n<br title=bar/>\n<br title=bar/ >",
+        "selser [1]": "<br title />\n<br title/>\n<br title/ >\n<br title=bar />\n<br title=bar/>\n<br title=bar/ >",
+        "selser [[0,2,2,3,0,2,1,0,4,2,2]]": "<br title />6kjv2v\n1ddl3ij<br title/><br title/ >10enb3k\n<br title=\"bar\" data-foobar=\"1afcm8\" />\nqjfnqp3yide2\nplu61x<br title=bar/ >",
+        "selser [[0,4,4,4,3,0,4,2,0,2,0]]": "<br title />1pqtyn6gbvfw7do43wi\n1f1qqzg7qp69\n<br title=bar/>8pv0cs\n<br title=bar/ >",
+        "selser [[0,0,2,4,0,2,3,2,0,4,0]]": "<br title />\nw4dpzv<br title/>1sqbuv6<br title/ >1v9rszq\nqxpzb\n<br title=bar/>ly1422<br title=bar/ >",
+        "selser [[2,0,0,3,0,0,0,4,0,0,0]]": "14z8tu9<br title />\n<br title/><br title/ >\n<br title=bar />1jr6i1s<br title=bar/>\n<br title=bar/ >",
+        "selser [[3,0,0,2,4,4,0,0,0,3,2]]": "\n<br title/>rlmvl6\nmrqsaepknvzd<br title=bar />\n<br title=bar/>5fmysy<br title=bar/ >",
+        "selser [[0,4,1,4,1,0,0,0,0,3,0]]": "<br title />groqlz<br title=\"\" data-foobar=\"1bcyhwz\" />13ok70i<br title=\"\" data-foobar=\"vr3c2f\">\n<br title=bar />\n<br title=bar/><br title=bar/ >",
+        "selser [[2,2,0,2,0,0,0,0,0,0,1]]": "mu3lme<br title />1252nyk\n<br title/>oia9w4\n<br title/ >\n<br title=bar />\n<br title=bar/>\n<br title=\"bar/\" data-foobar=\"qfwlzu\">",
+        "selser [[0,0,0,4,2,4,1,0,3,0,0]]": "<br title />\n<br title/>1544u7r1bqhxo<br title/ >1yxsbno<br title=\"bar\" data-foobar=\"axh3jm\" />\n\n<br title=bar/ >",
+        "selser [[1,0,4,0,0,4,0,2,0,0,0]]": "<br title=\"\" data-foobar=\"16bphiz\" />\n1gy59en\n<br title/ >16jn5s5<br title=bar />1wgpy1l\n<br title=bar/>\n<br title=bar/ >",
+        "selser [[0,0,0,2,1,0,0,2,4,0,0]]": "<br title />\n<br title/>4oshv1\n<br title=\"\" data-foobar=\"i2q3ei\">\n<br title=bar />q1569r\njdxtvf\n<br title=bar/ >",
+        "selser [[0,0,0,4,0,0,2,0,3,0,4]]": "<br title />\n<br title/>9gus2q<br title/ >\n1oyrjb6<br title=bar />\n\nor7p00",
+        "selser [[0,3,0,2,0,4,0,2,0,3,3]]": "<br title /><br title/>h2az2u\n<br title/ >180h0zi<br title=bar />10wbncx\n<br title=bar/>",
+        "selser [[1,3,0,0,4,0,2,0,0,3,0]]": "<br title=\"\" data-foobar=\"aqcwn0\" /><br title/>\n1o8hxpp\n2dslnu<br title=bar />\n<br title=bar/><br title=bar/ >",
+        "selser [[4,0,0,0,3,2,0,3,0,3,0]]": "ltebnx\n<br title/>\n4nzjam\n<br title=bar /><br title=bar/><br title=bar/ >",
+        "selser [[3,0,3,0,2,0,3,3,0,2,0]]": "\n431wfo<br title/ >\n<br title=bar/>1qb15x8\n<br title=bar/ >"
+    },
+    "Handling html with a div self-closing tag": {
+        "wt2html": "<div title=\"\" data-parsoid='{\"stx\":\"html\",\"selfClose\":true,\"dsr\":[0,13,13,0]}'></div>\n<div title=\"\" data-parsoid='{\"stx\":\"html\",\"selfClose\":true,\"dsr\":[14,26,12,0]}'></div>\n<div title=\"\" data-parsoid='{\"stx\":\"html\",\"autoInsertedEnd\":true,\"dsr\":[27,93,13,0]}'>\n<div title=\"bar\" data-parsoid='{\"stx\":\"html\",\"selfClose\":true,\"dsr\":[41,58,17,0]}'></div>\n<div title=\"bar\" data-parsoid='{\"stx\":\"html\",\"selfClose\":true,\"dsr\":[59,75,16,0]}'></div>\n<div title=\"bar/\" data-parsoid='{\"stx\":\"html\",\"autoInsertedEnd\":true,\"dsr\":[76,93,17,0]}'></div></div>",
+        "wt2wt": "<div title=\"\" />\n<div title=\"\" />\n<div title=\"\">\n<div title=\"bar\" />\n<div title=\"bar\" />\n<div title=\"bar/\">",
+        "html2wt": "<div title=\"\">\n<div title=\"\">\n<div title=\"\">\n<div title=\"bar\">\n<div title=\"bar\">\n<div title=\"bar/\"></div></div></div></div></div></div>",
+        "selser [0,0,4,0,1]": "<div title />\n9nb93f\n<div title=\"\" data-foobar=\"usk7dv\">\n<div title=\"bar\" />\n<div title=\"bar\" />\n<div title=\"bar/\">",
+        "selser [0,2,3,0,1]": "<div title />1nmkreh\n\n<div title=\"\" data-foobar=\"yojiah\">\n<div title=\"bar\" />\n<div title=\"bar\" />\n<div title=\"bar/\">",
+        "selser [0,2,0,2,[0,1,2,4,3,1]]": "<div title />1udkoch\n<div title/>gud5w8\n<div title=\"\">\n<div title=\"bar\" data-foobar=\"1s0ve99\" />1p544xk\nohnnt9<div title=\"bar/\" data-foobar=\"44kyov\">",
+        "selser [4,0,0,0,[2,2,0,0,0,2]]": "ur1nlu\n<div title/>\n<div title/ >1xht7bz\n121vj7s<div title=bar />\n<div title=bar/>\nppklk1<div title=bar/ >",
+        "selser [0,0,1,0,3]": "<div title />\n<div title=\"\" data-foobar=\"1t98n8c\" />\n",
+        "selser [0,0,1,4,2]": "<div title />\n<div title=\"\" data-foobar=\"85erzc\" />1dvka01\n\n7oby7y<div title/ >\n<div title=bar />\n<div title=bar/>\n<div title=bar/ >",
+        "selser [3,3,0,3,[0,0,4,0,0,4]]": "<div title/><div title/ >\n<div title=bar />194mu5t<div title=bar/>\n1fisrta\n",
+        "selser [0,4,0,2,2]": "<div title />c3t99l<div title/>1fvy3dz\n1x4e84e<div title/ >\n<div title=bar />\n<div title=bar/>\n<div title=bar/ >",
+        "selser [0,2,4,0,3]": "<div title />2i7ut3\n1sfaz9e\n",
+        "selser [0,0,4,3,3]": "<div title />\n50n0e1",
+        "selser [0,0,0,2,4]": "<div title />\n<div title/>1y4ezss\n1n0zzbf",
+        "selser [0,3,1,0,4]": "<div title /><div title=\"\" data-foobar=\"1jg0isr\" />\nohye8s",
+        "selser [0,3,0,4,1]": "<div title /><div title/>140npl1<div title=\"\" data-foobar=\"1x8zh9h\">\n<div title=\"bar\" />\n<div title=\"bar\" />\n<div title=\"bar/\">",
+        "selser [2,4,0,0,[0,1,4,0,2,0]]": "1igs6jr<div title />1uh5dv3<div title/>\n<div title/ >\n<div title=\"bar\" data-foobar=\"1mczt4n\" />1bxeyc6<div title=bar/>lbstrg\n<div title=bar/ >",
+        "selser [0,3,3,3,3]": "<div title />",
+        "selser [2,3,4,2,[2,0,0,0,0,3]]": "16rdl5f<div title />c68aku\n\nail6mh\n<div title=\"\">72274k\n<div title=\"bar\" />\n<div title=\"bar\" />\n",
+        "selser [0,4,3,0,[3,0,0,0,0,0]]": "<div title />13sh9ml\n<div title=\"\"><div title=\"bar\" />\n<div title=\"bar\" />\n<div title=\"bar/\">",
+        "selser [1,0,0,0,4]": "<div title=\"\" data-foobar=\"1waijm\" />\n<div title/>\n6aojz3",
+        "selser [0,0,4,0,0]": "<div title />\n1ex0bbl\n<div title/ >\n<div title=bar />\n<div title=bar/>\n<div title=bar/ >",
+        "selser [0,0,3,0,2]": "<div title />\n\n63m27w<div title/ >\n<div title=bar />\n<div title=bar/>\n<div title=bar/ >"
+    },
+    "Handling of %0A in URLs": {
+        "html2wt": "* irc://%0Aa"
+    },
+    "Handling of &#x0A; in URLs": {
+        "wt2wt": "*[irc://&#x0A;a irc://a]",
+        "html2html": "<ul data-parsoid='{\"dsr\":[0,25,0,0]}'><li data-parsoid='{\"dsr\":[0,25,1,0,1,0]}'><a rel=\"mw:ExtLink nofollow\" href=\"irc://%0Aa\" class=\"external text\" data-parsoid='{\"a\":{\"href\":\"irc://%0Aa\"},\"sa\":{\"href\":\"irc://&amp;#x0A;a\"},\"dsr\":[2,25,15,1]}'>irc://a</a></li></ul>",
+        "html2wt": "* [irc://&#x0A;a irc://a]",
+        "selser [2]": "1tji0lu\n*irc://&#x0A;a",
+        "selser [[[2]]]": "*17as2be<nowiki/>irc://&#x0A;a",
+        "selser [1]": "*irc://&#x0A;a",
+        "selser [[2]]": "* 1lgciqp\n*irc://&#x0A;a",
+        "selser [[1]]": "*irc://&#x0A;a"
+    },
+    "Horizontal ruler (should it add that extra space?)": {
+        "wt2wt": "<hr>\n<hr>\nfoo <hr> bar",
+        "html2wt": "<hr>\n<hr>\nfoo <hr> bar",
+        "selser [2,2,4,2,3,[3]]": "2jn92h<hr>743cw1\ns9njeh\n\nzgot2i\n\n\nfoo \n\n",
+        "selser [2,2,0,1,0,2]": "k89ks8<hr>5bkxh5\n<hr >\nfoo <hr\n>5qjne9\n\n bar",
+        "selser [3,0,4,1,0,1]": "\neih5oh\n\nfoo <hr\n> bar",
+        "selser [0,4,3,4,2,[3]]": "<hr>bsnj98\n\n1p6wqlp\n\n7rzgy0<hr\n>",
+        "selser [2,0,0,1,4,2]": "1iulimo<hr>\n<hr >\nfoo \n\neo5myy\n\n1m11uh9\n\n bar",
+        "selser [1,4,3,0,0,4]": "<hr data-foobar=\"8cspvg\">1hmmmf0\n\n\nfoo <hr\n>133sql4",
+        "selser [1,0,0,[3],0,4]": "<hr data-foobar=\"opp9wd\">\n<hr ><hr\n>zwqkkb",
+        "selser [2,3,0,0,4,3]": "i7wx9z<hr><hr >\nfoo \n\n16sq1tv",
+        "selser [0,4,1,4,0,[4]]": "<hr>b1nzrd<hr data-foobar=\"165zhtw\">1k4chw0<hr\n>1q6lu5a",
+        "selser [3,3,1,0,0,0]": "<hr data-foobar=\"2xzvqu\">\nfoo <hr\n> bar",
+        "selser [4,0,0,3,2,3]": "1nk6z4b\n<hr >1wwxskq<hr\n>",
+        "selser [1,3,0,2,0,[4]]": "<hr data-foobar=\"27wjn6\"><hr >1iad5xw\n\n\nfoo <hr\n>1ji7317",
+        "selser [0,0,0,0,4,[2]]": "<hr>\n<hr >\nfoo \n\n19jorw0\n\n575z1a bar",
+        "selser [3,4,4,1,3,0]": "nl6dc9\n\n131am6h\n\nfoo \n\n bar",
+        "selser [0,0,0,4,0,[3]]": "<hr>\n<hr >1i8gtez<hr\n>",
+        "selser [0,0,0,2,4,1]": "<hr>\n<hr >1yblofv\n\n\nfoo \n\n1q3eco8\n\nbar"
+    },
+    "Horizontal ruler -- Supports content following dashes on same line": {
+        "selser [0,2]": "----uv4ix9\n\n Foo",
+        "selser [3,0]": " Foo",
+        "selser [1,2]": "----1o60zkj\n\n Foo"
+    },
+    "Horizontal ruler -- eats additional dashes on the same line": {
+        "html2wt": "----"
+    },
+    "Ignore pipe between table row attributes": {
+        "wt2wt": "{|\n|quux\n|- id=\"foo\" style=\"color: red\" |\n|bar\n|}",
+        "html2wt": "{|\n|quux\n|- id=\"foo\" style=\"color: red\"\n|bar\n|}",
+        "selser [1]": "{| data-foobar=\"12tg6dr\"\n|quux\n|- id=foo | style='color: red'\n|bar\n|}",
+        "selser [[0,1]]": "{|\n|quux\n|- id=foo | style='color: red'\n|bar\n|}",
+        "selser [2]": "qqf7sy\n{|\n|quux\n|- id=foo | style='color: red'\n|bar\n|}",
+        "selser [[2,2]]": "{|<!--3zapkf-->\n<!--12le581-->|quux\n|- id=foo | style='color: red'\n|bar\n|}",
+        "selser [[4,2]]": "{|<!--1whfqxl--><!--zxj2in-->\n|quux\n|- id=foo | style='color: red'\n|bar\n|}",
+        "selser [[3,2]]": "{|<!--19fpekv-->\n|quux\n|- id=foo | style='color: red'\n|bar\n|}"
+    },
+    "Incorrectly removing closing slashes from correctly formed XHTML": {
+        "html2html": "\n\n",
+        "html2wt": "\n\n"
+    },
+    "Indent and comment before table row": {
+        "html2wt": "{|\n <!--hi-->|-\n | there\n|}"
+    },
+    "Indented table with an empty td": {
+        "html2wt": "{|\n|\n|foo\n|}"
+    },
+    "Indented table with blank lines in between (T85627)": {
+        "selser [2,[0,[[[0,4,3]]]]]": "53zi99 \n{|\n |foo\nww3fks \n|}",
+        "selser [0,[0,[[[0,0,2]]]]]": " {|\n |foo\n \n \n1w3cp3e\n |}"
+    },
+    "Inline HTML vs wiki block nesting": {
+        "wt2html": "<p data-parsoid='{\"dsr\":[0,17,0,0]}'><b data-parsoid='{\"stx\":\"html\",\"autoInsertedEnd\":true,\"dsr\":[0,17,3,0]}'>Bold paragraph</b></p>\n\n<p data-parsoid='{\"dsr\":[19,37,0,0]}'><b data-parsoid='{\"stx\":\"html\",\"autoInsertedStart\":true,\"autoInsertedEnd\":true,\"dsr\":[19,37,0,0]}'>New wiki paragraph</b></p>",
+        "html2wt": "'''Bold paragraph'''\n\nNew wiki paragraph\n"
+    },
+    "Inline wiki vs wiki block nesting": {
+        "wt2wt": "'''Bold paragraph'''\n\nNew wiki paragraph",
+        "html2wt": "'''Bold paragraph'''\n\nNew wiki paragraph\n",
+        "selser [2,0,1]": "18hvqx8\n\n'''Bold paragraph\n\nNew wiki paragraph",
+        "selser [0,0,[3]]": "'''Bold paragraph\n\n",
+        "selser [1,3,[3]]": "'''Bold paragraph\n\n",
+        "selser [0,0,4]": "'''Bold paragraph\n\njs14js",
+        "selser [0,3,[4]]": "'''Bold paragraph\n\ni5pa1",
+        "selser [[2],4,2]": "19nmwq1'''Bold paragraph\n\ndh4zbb\n\nbwvwda\n\nNew wiki paragraph",
+        "selser [0,0,2]": "'''Bold paragraph\n\n10pnlgs\n\nNew wiki paragraph"
+    },
+    "List interrupted by empty line or heading": {
+        "html2wt": "* foo\n\n** bar\n\n== A heading ==\n\n* Another list item"
+    },
+    "List items are not parsed correctly following a <pre> block (T2785)": {
+        "html2wt": "* <pre>foo</pre>\n* <pre>bar</pre>\n* zar"
+    },
+    "List items from template": {
+        "html2wt": "{{inner list}}\n*item 2\n\n* item 0\n{{inner list}}\n* item 2\n\n* item 0\n* notSOL{{inner list}}\n* item 2"
+    },
+    "Magic variable as template parameter": {
+        "html2wt": "This is a test template with parameter MediaWiki\n"
+    },
+    "Mixed list": {
+        "html2wt": "* Mixed list\n*# with numbers\n** and bullets\n*# and numbers\n* bullets again\n** bullet level 2\n*** bullet level 3\n***# Number on level 4\n** bullet level 2\n**# Number on level 3\n**# Number on level 3\n*# number level 2\n* Level 1\n*** Level 3\n\n#** Level 3, but ordered\n",
+        "selser [3,0,0]": "#**Level 3, but ordered"
+    },
+    "Mixing markup for italics and bold": {
+        "wt2wt": "'<nowiki/>''bold'<nowiki/>'''''bold''bolditalics'''''",
+        "html2wt": "'<nowiki/>''bold'<nowiki/>'''''bold''bolditalics'''''\n",
+        "selser [1]": "'<nowiki/>''bold''''''bold''bolditalics'''''",
+        "selser [2]": "1e1nuk\n\n'''bold''''''bold''bolditalics'''''",
+        "selser [[0,0,[4,[4]]]]": "'<nowiki/>''bold''''''114rtf8''1rf8z0c'''''",
+        "selser [[0,2,1]]": "'jesq0d''bold''''''bold''bolditalics'''''"
+    },
+    "Namespace (lang=de) Benutzer Diskussion {{ns:3}}": {
+        "wt2html": "<p data-parsoid='{\"dsr\":[0,8,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[0,8,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"ns:3\",\"function\":\"ns\"},\"params\":{},\"i\":0}}]}'>3</span></p>",
+        "html2wt": "Benutzer Diskussion\n"
+    },
+    "Namespace (lang=de) Benutzer {{ns:User}}": {
+        "html2wt": "Benutzer\n"
+    },
+    "Namespace File {{ns:File}}": {
+        "html2wt": "File\n"
+    },
+    "Namespace File {{ns:Image}}": {
+        "html2wt": "File\n"
+    },
+    "Namespace User talk {{ns:User_talk}}": {
+        "html2wt": "User talk\n"
+    },
+    "Namespace User talk {{ns:uSeR tAlK}}": {
+        "html2wt": "User talk\n"
+    },
+    "Namespace User {{ns:User}}": {
+        "html2wt": "User\n"
+    },
+    "Nested <noinclude>s": {
+        "selser [4,0,[3,0,3,4,0],3,0]": "95w6d2\n\n<noinclude>k1e0sn\nz\n</noinclude>"
+    },
+    "Nested lists 1": {
+        "html2wt": "* foo\n** bar\n"
+    },
+    "Nested lists 10 (list and span siblings: wt2wt regression)": {
+        "html2wt": "* a <span>x</span>\n** b <span>y</span>\n"
+    },
+    "Nested lists 11 (T262409: trailing whitespace & selser)": {
+        "selser [[2]]": "* mi5h3i\n**a\n***b  ",
+        "selser [[1]]": "**a\n***b  ",
+        "selser [2]": "dz9syw\n**a\n***b  ",
+        "selser [[[2]]]": "*1sd3fyg\n**a\n***b  ",
+        "selser [1]": "**a\n***b  ",
+        "selser [[[1]]]": "**a\n***b  ",
+        "selser [[[[1]]]]": "**a\n***b  ",
+        "selser [[[[[3,0]]]]]": "***b  "
+    },
+    "Nested lists 2": {
+        "html2wt": "** foo\n* bar"
+    },
+    "Nested lists 3 (first element empty)": {
+        "wt2wt": "\n**bar\n",
+        "html2wt": "\n** bar\n",
+        "selser [2]": "1b8vuw9\n*\n**bar",
+        "selser [1]": "*\n**bar",
+        "selser [[1]]": "*\n**bar",
+        "selser [[[0,[[3]]]]]": "*\n**",
+        "selser [[[0,[1]]]]": "*\n**bar",
+        "selser [[2]]": "* 1yzerqh\n*\n**bar",
+        "selser [[[0,2]]]": "* n33qhd\n**bar"
+    },
+    "Nested lists 4 (first element empty)": {
+        "html2wt": "**\n* bar"
+    },
+    "Nested lists 6 (both elements empty)": {
+        "wt2wt": "\n**\n",
+        "html2wt": "\n**\n",
+        "selser [1]": "*\n**",
+        "selser [2]": "1u5v0i7\n*\n**",
+        "selser [[[0,1]]]": "*\n**",
+        "selser [[1]]": "*\n**",
+        "selser [[[0,2]]]": "* m7u3sr\n**",
+        "selser [[2]]": "* 14d3cex\n*\n**"
+    },
+    "Nested lists 7 (skip initial nesting levels)": {
+        "html2wt": "*** foo\n"
+    },
+    "Nested lists 8 (multiple nesting transitions)": {
+        "html2wt": "* foo\n*** bar\n** baz\n* boo"
+    },
+    "Nested template calls": {
+        "html2wt": "(My parameter is: param)\n"
+    },
+    "Non-empty attributes in th-cells": {
+        "html2wt": "{|\n!Foo\n! style=\"color: red\" |Bar\n|}"
+    },
+    "Numbered list": {
+        "html2wt": "# Numbered list\n# item 2\n# item 3"
+    },
+    "Parser Functions: 1. Simple example": {
+        "html2wt": "FOO\n"
+    },
+    "Parser Functions: 2. Nested use (only outermost should be marked up)": {
+        "html2wt": "FOO\n"
+    },
+    "Parsing an URL": {
+        "html2wt": "http://fr.wikipedia.org/wiki/🍺\n",
+        "selser [[[2]],2,0]": "[[:fr:🍺|1cq91rfhttp://fr.wikipedia.org/wiki/🍺]]\n\nszrdkt\n<!-- EasterEgg we love beer, better be able be able to link to it -->"
+    },
+    "Parsing of overlapping (improperly nested) inline html tags": {
+        "wt2wt": "<span><s>x</span>",
+        "html2wt": "<span><s>x</s></span>\n",
+        "selser [2]": "1mui2b\n\n<span><s>x</span></s>"
+    },
+    "Parsing optional HTML elements (T8171)": {
+        "html2wt": "{|  \n    | Some tabular data\n    | More tabular data ...\n    | And yet som tabular data  \n|}"
+    },
+    "Parsoid: Make sure nested lists are serialized on their own line even if HTML contains no newlines": {
+        "html2wt": "# foo\n## bar\n\n* foo\n** bar\n\n: foo\n:: bar\n"
+    },
+    "Parsoid: Page property magic word with magic word contents": {
+        "metadata": ""
+    },
+    "Parsoid: Template-generated DISPLAYTITLE": {
+        "metadata": ""
+    },
+    "Parsoid: unknown parser function (T314524)": {
+        "selser [0,0,[3],0,2,0,3]": "{{#tag:b|This is a known parser function}}\nNow show the unknown parser functions for comparison.\n\nto6td\n\n{{#foo}}\n"
+    },
+    "Play a bit with r67090 and T5158": {
+        "selser [0,2,1,3,0,0,1]": "<div style=\"width:50% !important\">&nbsp;</div>yyzg2g\n<div style=\"width:50%&nbsp;!important\" data-foobar=\"338jos\">&nbsp;</div>\n<div style=\"width:50%&#160;!important\">&nbsp;</div>\n<div style=\"border : solid;\" data-foobar=\"1sol4wa\">&nbsp;</div>"
+    },
+    "Replacing whitespace with tabs still doesn't break the list (gerrit 78327)": {
+        "html2wt": "* a\n* b\n* c\n* d"
+    },
+    "Ruby markup (W3C-style)": {
+        "html2wt": "; Mono-ruby for individual base characters\n: <ruby>日<rt>に</rt>本<rt>ほん</rt>語<rt>ご</rt></ruby>\n; Group ruby\n: <ruby>今日<rt>きょう</rt></ruby>\n; Jukugo ruby\n: <ruby>法<rb>華</rb><rb>経</rb><rt>ほ</rt><rt>け</rt><rt>きょう</rt></ruby>\n; Inline ruby\n: <ruby>東<rb>京</rb><rp>(</rp><rt>とう</rt><rt>きょう</rt><rp>)</rp></ruby>\n; Double-sided ruby\n: <ruby><rb>旧</rb><rb>金</rb><rb>山</rb><rt>jiù</rt><rt>jīn</rt><rt>shān</rt><rtc>San Francisco</rtc></ruby>\n\n<ruby>\n<rb>♥</rb><rtc><rt>Heart</rt></rtc><rtc lang=\"fr\"><rt>Cœur</rt></rtc>\n<rb>☘</rb><rtc><rt>Shamrock</rt></rtc><rtc lang=\"fr\"><rt>Trèfle</rt></rtc>\n<rb>✶</rb><rtc><rt>Star</rt></rtc><rtc lang=\"fr\"><rt>Étoile</rt></rtc>\n</ruby>\n"
+    },
+    "Say the magic word": {
+        "html2wt": "* {{PAGENAME}}\n* {{PAGENAMEE}}\n* {{FULLPAGENAME}}\n* {{FULLPAGENAMEE}}\n* {{BASEPAGENAME}}\n* {{BASEPAGENAMEE}}\n* {{SUBPAGENAME}}\n* {{SUBPAGENAMEE}}\n* {{ROOTPAGENAME}}\n* {{ROOTPAGENAMEE}}\n* {{TALKPAGENAME}}\n* {{TALKPAGENAMEE}}\n* {{SUBJECTPAGENAME}}\n* {{SUBJECTPAGENAMEE}}\n* {{NAMESPACEE}}\n* {{NAMESPACE}}\n* {{NAMESPACENUMBER}}\n* {{TALKSPACE}}\n* {{TALKSPACEE}}\n* {{SUBJECTSPACE}}\n* {{SUBJECTSPACEE}}\n* {{Dynamic|{{NUMBEROFUSERS}}|{{NUMBEROFPAGES}}|{{CURRENTVERSION}}|{{CONTENTLANGUAGE}}|{{DIRECTIONMARK}}|{{CURRENTTIMESTAMP}}|{{NUMBEROFARTICLES}}}}"
+    },
+    "Self closed html pairs (T7487)": {
+        "wt2html": "<center data-parsoid='{\"stx\":\"html\",\"dsr\":[0,47,8,9]}'><font id=\"bug\" data-parsoid='{\"stx\":\"html\",\"selfClose\":true,\"dsr\":[8,25,17,0]}'></font>Centered text</center>\n<div data-parsoid='{\"stx\":\"html\",\"dsr\":[48,88,5,6]}'><font id=\"bug2\" data-parsoid='{\"stx\":\"html\",\"selfClose\":true,\"dsr\":[53,71,18,0]}'></font>In div text</div>",
+        "html2wt": "<center><font id=\"bug\">Centered text</font></center><font id=\"bug\"><div><font id=\"bug2\">In div text</font></div></font>"
+    },
+    "Self-closed noinclude, includeonly, onlyinclude tags": {
+        "wt2html": "<meta typeof=\"mw:Includes/NoInclude\" data-parsoid='{\"src\":\"&lt;noinclude />\",\"dsr\":[0,13,null,null]}'/>\n<meta typeof=\"mw:Includes/IncludeOnly\" data-parsoid='{\"dsr\":[14,29,null,null]}' data-mw='{\"src\":\"&lt;includeonly />\"}'/>\n<meta typeof=\"mw:Includes/OnlyInclude\" data-parsoid='{\"src\":\"&lt;onlyinclude />\",\"dsr\":[30,45,null,null]}'/>",
+        "html2html": "\n\n",
+        "html2wt": "\n\n"
+    },
+    "Self-closed tag with broken attribute value quoting": {
+        "wt2html": "<div title=\"Hello world \" data-parsoid='{\"stx\":\"html\",\"selfClose\":true,\"dsr\":[0,26,26,0]}'></div><p data-parsoid='{\"dsr\":[26,29,0,0]}'>Foo</p>"
+    },
+    "Simple list": {
+        "html2wt": "* Item 1\n* Item 2"
+    },
+    "Simple template": {
+        "html2wt": "This is a test template\n"
+    },
+    "Single-comment whitespace lines dont break lists, and neither do multi-comment whitespace lines": {
+        "html2wt": "* a\n* b\n* c\n* d"
+    },
+    "Single-line or multiline-comments can follow headings": {
+        "selser [2,4,3,1,0,4,[2],3]": "1is6xi5\n\n==foo==\n1c6vh2i\n\n==bar==<!--c1-->\nvp2olc\n\n==xmkpambaz==<!--\nc2\nc3-->"
+    },
+    "Special parser function": {
+        "wt2html": "<p data-parsoid='{\"dsr\":[0,65,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[0,23,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"#special:RandomPage\",\"function\":\"special\"},\"params\":{},\"i\":0}}]}'>Parser function implementation for pf_special missing in Parsoid.</span>\n<span about=\"#mwt2\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[24,45,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"#special:BaDtItLe\",\"function\":\"special\"},\"params\":{},\"i\":0}}]}'>Parser function implementation for pf_special missing in Parsoid.</span>\n<span about=\"#mwt3\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[46,65,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"#special:Foobar\",\"function\":\"special\"},\"params\":{},\"i\":0}}]}'>Parser function implementation for pf_special missing in Parsoid.</span></p>",
+        "html2html": "<p data-parsoid='{\"dsr\":[0,65,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[0,23,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"#special:RandomPage\",\"function\":\"special\"},\"params\":{},\"i\":0}}]}'>Parser function implementation for pf_special missing in Parsoid.</span>\n<span about=\"#mwt2\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[24,45,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"#special:BaDtItLe\",\"function\":\"special\"},\"params\":{},\"i\":0}}]}'>Parser function implementation for pf_special missing in Parsoid.</span>\n<span about=\"#mwt3\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[46,65,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"#special:Foobar\",\"function\":\"special\"},\"params\":{},\"i\":0}}]}'>Parser function implementation for pf_special missing in Parsoid.</span></p>"
+    },
+    "Strip marker in formatNum": {
+        "wt2html": "<p data-parsoid='{\"dsr\":[0,53,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[0,25,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"formatnum:1&lt;nowiki/>2\",\"function\":\"formatnum\"},\"params\":{},\"i\":0}}]}'>12</span>\n<span about=\"#mwt2\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"},{\"k\":\"2\"}]],\"dsr\":[26,53,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"formatnum:1&lt;nowiki/>2\",\"function\":\"formatnum\"},\"params\":{\"1\":{\"wt\":\"R\"}},\"i\":0}}]}'>12</span></p>",
+        "html2html": "<p data-parsoid='{\"dsr\":[0,53,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[0,25,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"formatnum:1&lt;nowiki/>2\",\"function\":\"formatnum\"},\"params\":{},\"i\":0}}]}'>12</span> <span about=\"#mwt2\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"},{\"k\":\"2\"}]],\"dsr\":[26,53,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"formatnum:1&lt;nowiki/>2\",\"function\":\"formatnum\"},\"params\":{\"1\":{\"wt\":\"R\"}},\"i\":0}}]}'>12</span></p>",
+        "html2wt": "{{formatnum:1<nowiki/>2}} {{formatnum:1<nowiki/>2|R}}"
+    },
+    "Strip marker in padleft": {
+        "html2wt": "xy\n"
+    },
+    "Strip marker in padright": {
+        "html2wt": "xy\n"
+    },
+    "T21052 U+3000 IDEOGRAPHIC SPACE should terminate bracketed external links": {
+        "wt2wt": "[http://www.example.org/ ideograms]",
+        "html2wt": "[http://www.example.org/ ideograms]\n",
+        "selser [2]": "1dbyq81\n\n[http://www.example.org/　ideograms]",
+        "selser [[2]]": "k7rfsq[http://www.example.org/　ideograms]",
+        "selser [1]": "[http://www.example.org/　ideograms]"
+    },
+    "T2523: Template shouldn't eat newline (or add an extra one before table)": {
+        "html2wt": "foo\n\n{|\n|1\n|2\n|-\n|3\n|4\n|}"
+    },
+    "T2529: Uncovered bullet": {
+        "wt2wt": "*Foo{{bullet}}",
+        "html2wt": "* Foo{{bullet}}",
+        "selser [2]": "xpt49k\n*Foo {{bullet}}",
+        "selser [[2,0]]": "* 12na0t\n*Foo {{bullet}}",
+        "selser [1]": "*Foo {{bullet}}",
+        "selser [[1,0]]": "*Foo {{bullet}}"
+    },
+    "T2529: Uncovered bullet in a deeply nested list": {
+        "wt2wt": "*******Foo\n{{bullet}}",
+        "html2wt": "******* Foo\n{{bullet}}",
+        "selser [[[[[2]]],0]]": "**sm0xpk\n*******Foo {{bullet}}",
+        "selser [[[[2]],0]]": "** hfccqc\n*******Foo {{bullet}}",
+        "selser [[2,0]]": "* 173c0q7\n*******Foo {{bullet}}",
+        "selser [1]": "*******Foo {{bullet}}",
+        "selser [[[1],0]]": "*******Foo {{bullet}}",
+        "selser [2]": "113swo7\n*******Foo {{bullet}}",
+        "selser [[[[1]],0]]": "*******Foo {{bullet}}",
+        "selser [[[2],0]]": "*qr9mgy\n*******Foo {{bullet}}",
+        "selser [[1,0]]": "*******Foo {{bullet}}",
+        "selser [[[[[[[1]]]]],0]]": "*******Foo {{bullet}}"
+    },
+    "T2553: link with two variables in a piped link": {
+        "wt2wt": "{|\n|[[{{{1}}}<nowiki>|</nowiki>{{{2}}}]]\n|}",
+        "html2html": "<table data-parsoid='{\"dsr\":[0,43,2,2]}'>\n<tbody data-parsoid='{\"dsr\":[3,41,0,0]}'><tr data-parsoid='{\"autoInsertedStart\":true,\"dsr\":[3,40,0,0]}'><td data-parsoid='{\"dsr\":[3,40,1,0]}'>[[<span about=\"#mwt8\" typeof=\"mw:Param\" data-parsoid='{\"pi\":[[]],\"dsr\":[6,13,null,null]}' data-mw='{\"parts\":[{\"templatearg\":{\"target\":{\"wt\":\"1\"},\"params\":{},\"i\":0}}]}'>{{{1}}}</span><span typeof=\"mw:Nowiki\" data-parsoid='{\"dsr\":[13,31,8,9]}'>|</span><span about=\"#mwt9\" typeof=\"mw:Param\" data-parsoid='{\"pi\":[[]],\"dsr\":[31,38,null,null]}' data-mw='{\"parts\":[{\"templatearg\":{\"target\":{\"wt\":\"2\"},\"params\":{},\"i\":0}}]}'>{{{2}}}</span>]]</td></tr>\n</tbody></table>",
+        "html2wt": "{|\n|[[{{{1}}}<nowiki>|</nowiki>{{{2}}}]]\n|}",
+        "selser [1]": "{| data-foobar=\"bouvs0\"\n|[[{{{1}}}|{{{2}}}]]\n|}",
+        "selser [[3,2]]": "{|<!--yuc62n-->\n|[[{{{1}}}|{{{2}}}]]\n|}",
+        "selser [[0,2]]": "{|\n<!--bfvyi1-->|[[{{{1}}}|{{{2}}}]]\n|}",
+        "selser [[0,1]]": "{|\n|[[{{{1}}}|{{{2}}}]]\n|}",
+        "selser [[4,[[[2,0,0,0,0]],0]]]": "{|<!--1531c7v-->\n|gzam8[[{{{1}}}|{{{2}}}]]\n|}",
+        "selser [2]": "oxk5cd\n{|\n|[[{{{1}}}|{{{2}}}]]\n|}",
+        "selser [[3,[[[2,0,0,0,3]],0]]]": "{|\n|1q9cnf3[[{{{1}}}|{{{2}}}\n|}",
+        "selser [[0,[1,0]]]": "{|\n|- data-foobar=\"vlv9jm\"\n|[[{{{1}}}|{{{2}}}]]\n|}",
+        "selser [[3,1]]": "{|\n|[[{{{1}}}|{{{2}}}]]\n|}",
+        "selser [[4,1]]": "{|<!--1t4r17j-->\n|[[{{{1}}}|{{{2}}}]]\n|}"
+    },
+    "T33490 Turkish: lcfirst 'BLAH'": {
+        "html2wt": "bLAH\n"
+    },
+    "T33490 Turkish: ucfirst 'blah'": {
+        "html2wt": "Blah\n"
+    },
+    "T33490 Turkish: ucfirst 'ix'": {
+        "html2wt": "İx\n"
+    },
+    "T368721: Closing block tags not on the stack of open elements in lists": {
+        "wt2wt": "<!-- block tag  -->*a\nb\n\n<!-- wikitext block tag -->\n*a</p>b",
+        "html2wt": "<!-- block tag  -->* a\n\nb\n\n<!-- wikitext block tag -->\n* a</p>b",
+        "selser [0,0,[3],2,0,0,3,2,2,0]": "<!-- block tag  -->\n\n1b4e4vd\n\nb\n\n<!-- wikitext block tag -->hn72cb\n*a\noca1l6</p>b",
+        "selser [2,4,0,0,0,2,3,4,0,1]": "1ybhvfi<!-- block tag  -->\n\ntokbz0\n*a</div>b\n\nqct18g<!-- wikitext block tag -->1iwxw4e</p>b",
+        "selser [4,2,2,0,4,0,3,[[2]],4,2]": "1xo50fp\n\n129p8fo\n\n1vqct6g\n*a</div>b\n\nixwclk<!-- wikitext block tag -->\n*1guiuega\n18aaumk\n\n1w8jy7v\n\nb",
+        "selser [3,3,0,0,0,4,2,2,0,0]": "*a</div>b\n\npnk6t0\n\n1rcdjnf\n\n1aepdtw\n*a</p>b",
+        "selser [0,0,0,3,4,0,3,[4],0,[4]]": "<!-- block tag  -->\n*a\n1ndvsac<!-- wikitext block tag -->\n* 1zt634</p>1ptjkg7",
+        "selser [0,0,[[4]],0,2,0,3,4,3,1]": "<!-- block tag  -->\n*1ql13mb\nb\n\nb8fbp1\n\n<!-- wikitext block tag -->1y3uau4\n\nb"
+    },
+    "T4702: Mismatched <i>, <b> and <a> tags are invalid": {
+        "wt2wt": "''[http://example.com text]''\n[http://example.com '''text''']\n''Something [http://example.com in italic]''\n''Something [http://example.com mixed''''', even bold''''']'''\n'''''Now [http://example.com both]'''''",
+        "html2html": "<p data-parsoid='{\"dsr\":[0,209,0,0]}'><i data-parsoid='{\"dsr\":[0,29,2,2]}'><a rel=\"mw:ExtLink nofollow\" href=\"http://example.com\" class=\"external text\" data-parsoid='{\"dsr\":[2,27,20,1]}'>text</a></i>\n<a rel=\"mw:ExtLink nofollow\" href=\"http://example.com\" class=\"external text\" data-parsoid='{\"dsr\":[30,61,20,1]}'><b data-parsoid='{\"dsr\":[50,60,3,3]}'>text</b></a>\n<i data-parsoid='{\"dsr\":[62,106,2,2]}'>Something <a rel=\"mw:ExtLink nofollow\" href=\"http://example.com\" class=\"external text\" data-parsoid='{\"dsr\":[74,104,20,1]}'>in italic</a></i>\n<i data-parsoid='{\"dsr\":[107,169,2,2]}'>Something <a rel=\"mw:ExtLink nofollow\" href=\"http://example.com\" class=\"external text\" data-parsoid='{\"dsr\":[119,166,20,1]}'>mixed<i data-parsoid='{\"dsr\":[144,165,2,2]}'><b data-parsoid='{\"dsr\":[146,163,3,3]}'>, even bold</b></i></a>'</i>\n<i data-parsoid='{\"dsr\":[170,209,2,2]}'><b data-parsoid='{\"dsr\":[172,207,3,3]}'>Now <a rel=\"mw:ExtLink nofollow\" href=\"http://example.com\" class=\"external text\" data-parsoid='{\"dsr\":[179,204,20,1]}'>both</a></b></i></p>",
+        "html2wt": "''[http://example.com text]''\n[http://example.com '''text''']\n''Something [http://example.com in italic]''\n''Something [http://example.com mixed''''', even bold''''']'''\n'''''Now [http://example.com both]'''''",
+        "selser [[[3],0,0,0,0,[0,[3,1]],0,[4,3,2],0,3]]": "\n[http://example.com '''text]'''\n''Something [http://example.com]''\n''ujxjzra47q9r'''\n",
+        "selser [2]": "1w5nzr6\n\n''[http://example.com text'']\n[http://example.com '''text]'''\n''Something [http://example.com in italic'']\n''Something [http://example.com mixed''''', even bold]'''\n'''''Now [http://example.com both''''']",
+        "selser [1]": "''[http://example.com text'']\n[http://example.com '''text]'''\n''Something [http://example.com in italic'']\n''Something [http://example.com mixed''''', even bold]'''\n'''''Now [http://example.com both''''']",
+        "selser [[[[2,0]],3,[[2]],1,4,[0,3],0,[0,4,4],4,1]]": "''[http://example.com 1ie384ttext'']''[http://example.com '''k7725ktext''']1dy3095''Something ''\n''Something 1spdymo1y4ijr9''1cethmn'''''Now [http://example.com both''''']'''",
+        "selser [[4,0,4,2,0,1,0,3,0,2]]": "grwjkq\n1lot087vcvcyx'''\n''Something [http://example.com in italic'']''\n\n1m0k7zr'''''Now [http://example.com both''''']",
+        "selser [[4,0,[2],3,3,1,2,3,0,[[0,[3,0]]]]]": "1om7u04\n[http://example.com vrwdsq'''text]''Something [http://example.com in italic'']''wm0zay\n\n'''''Now [http://example.com ''''']'''''",
+        "selser [[[[2,0]],3,[[2]],3,0,4,4,3,0,2]]": "''[http://example.com uz3hfhtext'']''[http://example.com '''w3pgfntext''']\n1apcmhc1asm4e3\n1b2pppj'''''Now [http://example.com both''''']",
+        "selser [[2,0,[[2]],0,0,3,0,2,0,[[0,2]]]]": "1mmp26e''[http://example.com text'']\n[http://example.com '''12agtubtext''']'''\n\n1fumkj3''Something [http://example.com mixed''''', even bold]'''\n'''''Now 7tlb0a[http://example.com both''''']'''''",
+        "selser [[0,0,[2],1,3,[4,[3,0]],4,[0,[3,4],2],0,[1]]]": "''[http://example.com text'']\n[http://example.com 9mtm57'''text]''bc87qa[http://example.com '']''dddk6d''Something [http://example.com wrlh1r]1nyzqa'<nowiki/>''\n'''''Now [http://example.com both''''']'''''",
+        "selser [[[[2,4]],3,[1],0,4,[0,[0,1]],3,2,0,[3]]]": "''[http://example.com gmrlyetextytqaz0]''[http://example.com '''text''']'''1ms01p0''Something [http://example.com in italic]''py6uhu''Something [http://example.com mixed''''', even bold]'''\n",
+        "selser [[[3],3,[3],1,4,[3,2],0,[0,[0,2],4],0,[4]]]": "[http://example.com]248wls''1e6rzwq[http://example.com in italic'']''\n''Something [http://example.com mixed1m8avn6''''', even bold]1yvo8ai''\n'''hr40qt'''",
+        "selser [[[[0,2]],2,[4],2,0,[4,[3,2]],3,[0,[0,3],0],0,[4]]]": "''[http://example.com text1p6xyxz'']''1hx28uc\n[http://example.com 14ob795]1epk0re'''\n''1vvap2n[http://example.com eov9sf'']Something [http://example.com mixed]'''\n'''ugv2mv'''",
+        "selser [[1,2,2,0,2,[4,[0,4]],0,[0,[0,[[3]]],0],0,2]]": "''[http://example.com text'']''11n11i3\n8k2sbo[http://example.com '''text]'''kilfpv\n''1ga484n[http://example.com in italic1jyu5cf]''\n''Something [http://example.com mixed]'''\ngcoz8y'''''Now [http://example.com both''''']",
+        "selser [[[1],0,[4],0,0,[0,4],4,[0,1,3],3,[[4,3]]]]": "''[http://example.com text'']''\n[http://example.com 3dopwh]'''\n''Something 1ob2p5f''ojb293''Something [http://example.com mixed''''', even bold]'''987qp0'''''",
+        "selser [[[3],0,1,0,0,[2,[3,0]],3,[3,2,4],2,[2]]]": "\n[http://example.com '''text]'''\n''1xjshhaSomething [http://example.com '']1wmn059[http://example.com mixed''''', even bold]x2ogu4''1iok13m\n'''hc7hv6''Now [http://example.com both''''']'''",
+        "selser [[4,2,3,2,3,[4,0],0,[0,2,0],0,0]]": "iivdyk17hf24y\n14qclac'''''13xl0an[http://example.com in italic'']''\n''Something 1gcs6ue[http://example.com mixed''''', even bold]'''\n'''''Now [http://example.com both''''']",
+        "selser [[4,0,[3],4,0,4,2,3,0,2]]": "mire6j\n[http://example.com]alv1v8\nahtp4ipkxdyg\n\n1h9vu0l'''''Now [http://example.com both''''']"
+    },
+    "T73074: More fostering fun": {
+        "wt2wt": "[[Category:Two]]\n<table><td></td>{{1x|<tr>}}<!--c-->",
+        "html2wt": "[[Category:Two]]\n<table><td></td></tr>{{1x|<tr>}}<!--c-->",
+        "selser [0,4]": "\nlomg0q",
+        "selser [0,1]": "<table data-foobar=\"9cf581\"><td></td>{{1x|<tr>}}<!--c-->[[Category:Two]]",
+        "selser [2,[[[3],0,0]]]": "61fo7n\n<table>{{1x|<tr>}}<!--c-->",
+        "selser [3,1]": "<table data-foobar=\"nvceso\"><td></td>{{1x|<tr>}}<!--c-->[[Category:Two]]",
+        "selser [2,[4]]": "lmrcpt\n<table><!--tdercx-->",
+        "selser [2,4]": "qee0jt\n\nw6btke",
+        "selser [1,[2]]": "[[Category:Two]]<table><!--r9jimg--><td></td>{{1x|<tr>}}<!--c-->[[Category:Two]]",
+        "selser [0,[1]]": "<table><td></td>{{1x|<tr>}}<!--c-->",
+        "selser [0,2]": "\n11oow1i<table><td></td>{{1x|<tr>}}<!--c-->[[Category:Two]]",
+        "selser [0,3]": "",
+        "selser [2,1]": "1mv3j75\n<table data-foobar=\"xgfqp4\"><td></td>{{1x|<tr>}}<!--c-->[[Category:Two]]",
+        "selser [0,[[[4],0,0]]]": "<table><td>1yx3do</td>{{1x|<tr>}}<!--c-->",
+        "selser [0,[[[3],0,0]]]": "<table>{{1x|<tr>}}<!--c-->"
+    },
+    "T7678: Double-parsed template argument": {
+        "html2wt": "<nowiki>{{{1}}}</nowiki>\n"
+    },
+    "T7918: autonumbering": {
+        "selser [4,0,[3],4,3,2,[3],0,0]": "i81tua\n\n\n3o2wz7\n\nrh4a4n\n\nmailto:inline@mail.tld"
+    },
+    "T8563: Section extraction for section shown by <includeonly>": {
+        "wt2html": "<meta typeof=\"mw:Includes/IncludeOnly\" data-parsoid='{\"dsr\":[0,52,null,null]}' data-mw='{\"src\":\"&lt;includeonly>\\n==Includeonly section==\\n&lt;/includeonly>\"}'/><meta typeof=\"mw:Includes/IncludeOnly/End\" data-parsoid='{\"src\":\"\",\"dsr\":[52,52,null,null]}'/>\n<h2 id=\"Section_T-2\" data-parsoid='{\"dsr\":[53,68,2,2]}'>Section T-2</h2>",
+        "html2html": "<p data-parsoid='{\"dsr\":[0,32,0,0]}'><span typeof=\"mw:Nowiki\" data-parsoid='{\"dsr\":[0,32,8,9]}'>==Section T-2==</span></p>",
+        "html2wt": "<nowiki>==Section T-2==</nowiki>"
+    },
+    "T8563: Section extraction for section suppressed by <includeonly>": {
+        "wt2html": "<meta typeof=\"mw:Includes/IncludeOnly\" data-parsoid='{\"dsr\":[0,52,null,null]}' data-mw='{\"src\":\"&lt;includeonly>\\n==Includeonly section==\\n&lt;/includeonly>\"}'/><meta typeof=\"mw:Includes/IncludeOnly/End\" data-parsoid='{\"src\":\"\",\"dsr\":[52,52,null,null]}'/>\n<h2 id=\"Section_1\" data-parsoid='{\"dsr\":[53,66,2,2]}'>Section 1</h2>",
+        "html2html": "<p data-parsoid='{\"dsr\":[0,30,0,0]}'><span typeof=\"mw:Nowiki\" data-parsoid='{\"dsr\":[0,30,8,9]}'>==Section 1==</span></p>",
+        "html2wt": "<nowiki>==Section 1==</nowiki>"
+    },
+    "Table multiple attributes correction": {
+        "wt2wt": "{|\n! class=\"awesome\" + |status\n|}",
+        "html2wt": "{|\n! class=\"awesome\" |status\n|}",
+        "selser [2]": "gfmvbo\n{|\n!+ class=\"error\" class=\"awesome\"|status\n|}",
+        "selser [1]": "{| data-foobar=\"e4w1bj\"\n!+ class=\"error\" class=\"awesome\"|status\n|}",
+        "selser [[4,[[[2]],0]]]": "{|<!--15iehgr-->\n!+ class=\"error\" class=\"awesome\"|12qkhsgstatus\n|}",
+        "selser [[0,2]]": "{|\n<!--1cmivxo-->!+ class=\"error\" class=\"awesome\"|status\n|}",
+        "selser [[0,[1,3]]]": "{|\n|- data-foobar=\"7acxzw\"\n!+ class=\"error\" class=\"awesome\"|status\n|}",
+        "selser [[3,1]]": "{|\n!+ class=\"error\" class=\"awesome\"|status\n|}",
+        "selser [[4,1]]": "{|<!--1p4ogrq-->\n!+ class=\"error\" class=\"awesome\"|status\n|}",
+        "selser [[3,2]]": "{|<!--1uwfdeu-->\n!+ class=\"error\" class=\"awesome\"|status\n|}",
+        "selser [[0,[2,0]]]": "{|\n<!--1hgrgiu-->!+ class=\"error\" class=\"awesome\"|status\n|}"
+    },
+    "Template as link source": {
+        "html2wt": "[[Main Page]]\n\n[[Main Page]]\n\n[[Main Page]]Page\n",
+        "selser [0,4,[2],0,[1,0]]": "[[{{linktest2}}]]\n\npxk4qe\n\nfgwnub[[{{linktest2}}]]\n\n[[{{linktest2}}]]Page",
+        "selser [[3],2,[[3]],3,[3,0]]": "\n\nn2eent\n\nPage",
+        "selser [0,4,1,0,1]": "[[{{linktest2}}]]\n\n1rraqx1\n\n[[{{linktest2}}]]\n\n[[{{linktest2}}]]Page",
+        "selser [2,2,[2],0,3]": "e4ict0\n\n[[{{linktest2}}]]\n\n1gd33w0\n\nd5dd2m[[{{linktest2}}]]\n"
+    },
+    "Template caching": {
+        "html2wt": "This is a test template\nThis is a test template\n"
+    },
+    "Template from main namespace": {
+        "html2wt": "blah blah\n"
+    },
+    "Template from non-includable namespace": {
+        "wt2html": "<p data-parsoid='{\"dsr\":[0,13,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[0,13,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"uh oh!\"}},\"i\":0}}]}'>uh oh!</span></p>",
+        "html2wt": "[[Template:1x]]\n"
+    },
+    "Template parameter": {
+        "html2wt": "This is a test template with parameter foo\n"
+    },
+    "Template parameter as link source": {
+        "html2wt": "[[Main Page|link]]\n"
+    },
+    "Template passing argument to another template": {
+        "html2wt": "including another template, This is a test template with parameter 'hmm'\n"
+    },
+    "Template unnamed parameter": {
+        "html2wt": "[[Main Page|the main page]]\n"
+    },
+    "Template with argument in separate line": {
+        "wt2wt": "{{templateasargtest  |\n templ = simple }}",
+        "html2wt": "(test)\n",
+        "selser [1]": "{{ templateasargtest  |\n templ = simple }}",
+        "selser [2]": "160j7hh\n\n{{ templateasargtest  |\n templ = simple }}"
+    },
+    "Template with complex arguments": {
+        "wt2html": "<p data-parsoid='{\"dsr\":[0,106,0,0]}'><a rel=\"mw:WikiLink\" href=\"./Template:Complextemplate\" title=\"Template:Complextemplate\" about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"stx\":\"piped\",\"a\":{\"href\":\"./Template:Complextemplate\"},\"sa\":{\"href\":\"Template:complextemplate\"},\"pi\":[[{\"k\":\"param\",\"named\":true,\"spc\":[\"\\n  \",\" \",\"\",\"\"]},{\"k\":\"1\"}]],\"dsr\":[0,106,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"complextemplate\",\"href\":\"./Template:Complextemplate\"},\"params\":{\"param\":{\"wt\":\"{{ templateasargtest  |\\n templ = simple }}\"},\"1\":{\"wt\":\"[[Template:complextemplate|link]]\"}},\"i\":0}}]}'>link</a><span about=\"#mwt1\"> This is a test template with parameter (test)</span></p>",
+        "html2wt": "[[Template:Complextemplate|link]] This is a test template with parameter (test)\n"
+    },
+    "Template with complex template as argument": {
+        "html2wt": "This is a test template with parameter (test)\n"
+    },
+    "Template with default value": {
+        "html2wt": "(test)\n"
+    },
+    "Template with default value (value set)": {
+        "html2wt": "'''templ'''\n"
+    },
+    "Template with explicit namespace": {
+        "html2wt": "This is a test template\n"
+    },
+    "Template with invalid target containing tags": {
+        "wt2wt": "<nowiki>{{a</nowiki><b>b</b>|{{1x|foo}}|{{1x|a}}={{1x|b}}<nowiki>|a = b}}</nowiki>",
+        "html2wt": "<nowiki>{{a</nowiki>'''b'''<nowiki>|foo|a=b|a = b}}</nowiki>\n",
+        "selser [2]": "6m3b6y\n\n{{a<b>b</b>|{{1x|foo}}|{{1x|a}}={{1x|b}}|a = b}}",
+        "selser [[3,3,3,0,4,0,2,0,0]]": "{{1x|foo}}napzwa{{1x|a}}iofwsk={{1x|b}}|a = b}}",
+        "selser [[3,[4],2,0,0,0,3,0,0]]": "<b>1xxs67g</b>uckcy2|{{1x|foo}}|{{1x|a}}{{1x|b}}|a = b}}",
+        "selser [1]": "<nowiki>{{a</nowiki><b>b</b>|{{1x|foo}}|{{1x|a}}={{1x|b}}|a = b}}",
+        "selser [[2,[2],4,0,2,0,0,0,0]]": "<nowiki>9xe14n{{a</nowiki><b>eohk8ob</b>60vmj7{{1x|foo}}1i8dgjo|{{1x|a}}={{1x|b}}|a = b}}",
+        "selser [[0,[2],2,0,0,0,3,0,0]]": "<nowiki>{{a</nowiki><b>1orfzvwb</b>1k84mlk|{{1x|foo}}|{{1x|a}}{{1x|b}}|a = b}}",
+        "selser [[0,2,0,0,0,0,4,0,0]]": "<nowiki>{{aruce93</nowiki><b>b</b>|{{1x|foo}}|{{1x|a}}1klwcjt{{1x|b}}|a = b}}",
+        "selser [[2,0,0,0,4,0,0,0,0]]": "<nowiki>9lhhf6{{a</nowiki><b>b</b>|{{1x|foo}}10rdcyk{{1x|a}}={{1x|b}}|a = b}}",
+        "selser [[0,0,4,0,0,0,0,0,0]]": "<nowiki>{{a</nowiki><b>b</b>112xyy0{{1x|foo}}|{{1x|a}}={{1x|b}}|a = b}}",
+        "selser [[4,1,0,0,4,0,3,0,0]]": "t9hq36<b data-foobar=\"ngjfip\">b</b>|{{1x|foo}}hc4wv8{{1x|a}}{{1x|b}}|a = b}}"
+    },
+    "Template with invalid target containing wikilink": {
+        "wt2html": "<p data-parsoid='{\"dsr\":[0,17,0,0]}'>{{<a rel=\"mw:WikiLink\" href=\"./Main_Page\" title=\"Main Page\" data-parsoid='{\"stx\":\"simple\",\"a\":{\"href\":\"./Main_Page\"},\"sa\":{\"href\":\"Main Page\"},\"dsr\":[2,15,2,2]}'>Main Page</a>}}</p>",
+        "wt2wt": "<nowiki>{{</nowiki>[[Main Page]]<nowiki>}}</nowiki>",
+        "html2html": "<p data-parsoid='{\"dsr\":[0,17,0,0]}'>{{<a rel=\"mw:WikiLink\" href=\"./Main_Page\" title=\"Main Page\" data-parsoid='{\"stx\":\"simple\",\"a\":{\"href\":\"./Main_Page\"},\"sa\":{\"href\":\"Main Page\"},\"dsr\":[2,15,2,2]}'>Main Page</a>}}</p>",
+        "selser [2]": "gmc0h9\n\n{{[[Main Page]]}}",
+        "selser [1]": "<nowiki>{{</nowiki>[[Main Page]]}}",
+        "selser [[3,0,0]]": "[[Main Page]]}}",
+        "selser [[0,1,0]]": "<nowiki>{{</nowiki>[[Main Page]]}}",
+        "selser [[2,0,0]]": "<nowiki>kjffgy{{</nowiki>[[Main Page]]}}",
+        "selser [[0,[2],0]]": "<nowiki>{{</nowiki>[[Main Page|34249sMain Page]]}}",
+        "selser [[4,2,0]]": "81pro31xhenjk[[Main Page]]}}",
+        "selser [[3,[4],0]]": "[[Main Page|1787260]]}}"
+    },
+    "Template with template name as argument": {
+        "html2wt": "(test)\n"
+    },
+    "Template with template name as argument (2)": {
+        "html2wt": "(test)\n"
+    },
+    "Template with template name as unnamed argument": {
+        "html2wt": "(test)\n"
+    },
+    "Templates with templated name": {
+        "html2html": "<p data-parsoid='{\"dsr\":[0,39,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[0,17,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"{{1x|1x}}\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"foo\"}},\"i\":0}}]}'>foo</span>\n{<span about=\"#mwt3\" typeof=\"mw:Param\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[19,38,null,null]}' data-mw='{\"parts\":[{\"templatearg\":{\"target\":{\"wt\":\"1x\"},\"params\":{\"1\":{\"wt\":\"inner list\"}},\"i\":0}}]}'>inner list</span>}</p>",
+        "html2wt": "{{{{1x|1x}}|foo}}\n{{{{1x|inner list}}}}"
+    },
+    "Templates: 1. Simple use": {
+        "html2wt": "Foo\n"
+    },
+    "Templates: 2. Inside a block tag": {
+        "html2wt": "<div>Foo</div>\n<blockquote>Foo</blockquote>"
+    },
+    "Templates: Block Tags: 1. Multiple template uses": {
+        "html2wt": "<div>Foo</div><div>bar</div><div>baz</div>"
+    },
+    "Templates: Block Tags: 2. Back-to-back template uses": {
+        "html2wt": "<div>Foo</div><div>bar</div>"
+    },
+    "Templates: Don't strip whitespace from positional-param values": {
+        "html2html": "<p data-parsoid='{\"dsr\":[0,8,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[0,8,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"a\"}},\"i\":0}}]}'>a</span></p>\n\n<p data-parsoid='{\"dsr\":[10,26,0,0]}'><span about=\"#mwt2\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[10,26,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"{{1x|b}} \"}},\"i\":0}}]}'>b </span></p>\n\n<pre about=\"#mwt4\" typeof=\"mw:Transclusion\" data-parsoid='{\"dsr\":[28,39,1,0],\"pi\":[[{\"k\":\"1\"}]]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\" c \\n\"}},\"i\":0}}]}'>c </pre><span about=\"#mwt4\">\n</span>\n\n<pre about=\"#mwt5\" typeof=\"mw:Transclusion\" data-parsoid='{\"dsr\":[41,58,1,0],\"pi\":[[{\"k\":\"1\"}]]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\" {{1x|d}}\\n\"}},\"i\":0}}]}'>d</pre><span about=\"#mwt5\">\n</span>\n\n<span about=\"#mwt7\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[60,70,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"\\n e\"}},\"i\":0}}]}'>\n</span><pre about=\"#mwt7\">e</pre>\n\n<span about=\"#mwt8\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[72,82,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"\\n*f\"}},\"i\":0}}]}'>\n</span><ul about=\"#mwt8\"><li>f</li></ul>\n\n<span about=\"#mwt9\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[84,94,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"\\n \"}},\"i\":0}},\"g\"]}'>\n</span><pre about=\"#mwt9\">g</pre>\n",
+        "html2wt": "{{1x|a}}\n\n{{1x|{{1x|b}} }}\n\n{{1x| c \n}}\n\n{{1x| {{1x|d}}\n}}\n\n{{1x|\n e}}\n\n{{1x|\n*f}}\n\n{{1x|\n }}g\n"
+    },
+    "Templates: HTML Tables: 1. Generating start of a HTML table": {
+        "html2wt": "{|\n|foo\n|}"
+    },
+    "Templates: HTML Tables: 2a. Generating middle of a HTML table": {
+        "html2wt": "{|\n|foo\n|}"
+    },
+    "Templates: HTML Tables: 2b. Generating middle of a HTML table": {
+        "html2wt": "{|\n|foo\n|}"
+    },
+    "Templates: HTML Tables: 3. Generating end of a HTML table": {
+        "html2wt": "{|\n|foo\n|}"
+    },
+    "Templates: HTML Tables: 4a. Generating a single tag of a HTML table": {
+        "html2wt": "{|\n|foo\n|}"
+    },
+    "Templates: HTML Tables: 4b. Generating a single tag of a HTML table": {
+        "html2wt": "{|\n|foo\n|}"
+    },
+    "Templates: HTML Tables: 4c. Generating a single tag of a HTML table": {
+        "html2wt": "{|\n|foo\n|}"
+    },
+    "Templates: HTML Tables: 4d. Generating a single tag of a HTML table": {
+        "html2wt": "{|\n|foo\n|}"
+    },
+    "Templates: HTML Tables: 4e. Generating a single tag of a HTML table": {
+        "html2wt": "{|\n|foo\n|}"
+    },
+    "Templates: HTML Tables: 4f. Generating a single tag of a HTML table": {
+        "html2wt": "{|\n|foo\n|}"
+    },
+    "Templates: HTML Tables: 5. Proper fostering of categories from inside": {
+        "wt2wt": "[[Category:foo1]]\n<table><tr><td>foo</td></tr></table>\n<!--Two categories (T52330)-->\n[[Category:bar1]]\n[[Category:bar2]]\n<table><tr><td>foo</td></tr></table>",
+        "selser [0,4,3,3,0,0,3,1]": "\n19h1ld5\n\n<table data-foobar=\"exxatp\">[[Category:bar1]][[Category:bar2]]<tr><td>foo</td></tr></table>",
+        "selser [0,[3],0,0,3,0,4,2]": "<table></table>\n<!--Two categories (T52330)-->\n87j86d\n\n1f0erjx<table>[[Category:bar1]][[Category:bar2]]<tr><td>foo</td></tr></table>",
+        "selser [4,1,3,2,2,2,0,2]": "19xyk39<table data-foobar=\"1qcb51b\"><tr><td>foo</td></tr></table>1o0d9it<!--Two categories (T52330)-->3lz621\n1bgu2v5\n\n12i5r36<table>[[Category:bar1]][[Category:bar2]]<tr><td>foo</td></tr></table>",
+        "selser [0,4,2,4,2,1,0,1]": "\npn4gr3\n\n1lihmsq\n\nd9y1hz\n\n1rj5xqn\n[[Category:bar1]]<table data-foobar=\"1eie4b1\">[[Category:bar1]][[Category:bar2]]<tr><td>foo</td></tr></table>",
+        "selser [3,[[3]],3,2,0,4,0,4]": "<table></table>1amt4y8<!--Two categories (T52330)-->\neqzawk\n\n14qwron",
+        "selser [1,3,0,4,0,0,0,[[[[3]]]]]": "[[Category:foo1]]\n4wwu7l\n<table><tr><td></td></tr></table>",
+        "selser [3,2,3,2,2,0,0,[[[[2]]]]]": "17g3f08<table>[[Category:foo1]]<tr><td>foo</td></tr></table>98bgxd<!--Two categories (T52330)-->5w164m\n<table><tr><td>gllkrhfoo</td></tr></table>",
+        "selser [1,2,0,0,4,0,0,1]": "[[Category:foo1]]\nu53ooc<table>[[Category:foo1]]<tr><td>foo</td></tr></table>\n<!--Two categories (T52330)-->1yiap4j\n<table data-foobar=\"1pkwb5z\">[[Category:bar1]][[Category:bar2]]<tr><td>foo</td></tr></table>",
+        "selser [0,1,4,0,0,0,1,[1]]": "<table data-foobar=\"1ao67b1\">[[Category:foo1]]<tr><td>foo</td></tr></table>1qf8oge<!--Two categories (T52330)-->\n[[Category:bar2]]<table><tr><td>foo</td></tr></table>",
+        "selser [4,3,0,2,2,0,0,[2]]": "1iafpl4\n\n6kydpl<!--Two categories (T52330)-->\n\n15ckbun\n<table><!--zfemic-->[[Category:bar1]][[Category:bar2]]<tr><td>foo</td></tr></table>",
+        "selser [2,3,4,2,3,0,0,0]": "1ruq81a\n\n1qw8sl4\n\n1qejmyr<!--Two categories (T52330)-->\n<table>[[Category:bar1]][[Category:bar2]]<tr><td>foo</td></tr></table>",
+        "selser [4,1,0,2,0,0,3,2]": "5hz3aw<table data-foobar=\"upzbpv\"><tr><td>foo</td></tr></table>\ncwe6qn<!--Two categories (T52330)-->\n\ngqnxgh<table>[[Category:bar1]][[Category:bar2]]<tr><td>foo</td></tr></table>",
+        "selser [0,3,2,4,3,3,0,4]": "\nog20f2\n\noew26\n\n14dtcb7",
+        "selser [0,2,4,4,4,4,2,0]": "\n9681q6<table>[[Category:foo1]]<tr><td>foo</td></tr></table>9v9qhb\n\n7f819c\n\n1a1swkg\n\nfktl95\n\nlid51k\n<table>[[Category:bar1]][[Category:bar2]]<tr><td>foo</td></tr></table>",
+        "selser [0,3,2,0,2,4,0,2]": "\nuwa66g\n<!--Two categories (T52330)-->\n13g5uav\n\n1reh495\n\n1dr806a<table>[[Category:bar1]][[Category:bar2]]<tr><td>foo</td></tr></table>",
+        "selser [2,3,2,2,0,0,0,[[4]]]": "187345c\n\n1f6yku\n\n152w7ze<!--Two categories (T52330)-->\n<table><!--12qheqo--></table>",
+        "selser [0,1,4,0,0,0,1,[2]]": "<table data-foobar=\"14spsos\">[[Category:foo1]]<tr><td>foo</td></tr></table>nfwv7p<!--Two categories (T52330)-->\n[[Category:bar2]]<table><!--1eg7h61-->[[Category:bar1]][[Category:bar2]]<tr><td>foo</td></tr></table>",
+        "selser [0,[2],0,2,2,0,0,[1]]": "<table><!--z6fyce-->[[Category:foo1]]<tr><td>foo</td></tr></table>\nidlxej<!--Two categories (T52330)-->\n\n188n4it\n<table><tr><td>foo</td></tr></table>",
+        "selser [0,[[3]],2,0,0,4,0,[[[4]]]]": "<table></table>2bm4an\n<!--Two categories (T52330)-->\nhvw0xo\n<table><tr><td>19l0hr1</td></tr></table>",
+        "selser [0,4,4,0,0,3,2,[3]]": "\ng5pbjc\n\n1uawsi1<!--Two categories (T52330)-->\n\nxxbxzn\n<table></table>"
+    },
+    "Templates: HTML Tag: 1. Generation of HTML attr. key": {
+        "html2wt": "<div style=\"color:red;\">foo</div>"
+    },
+    "Templates: HTML Tag: 2. Generation of HTML attr. value": {
+        "wt2html": "<div style=\"'color:red;'\" about=\"#mwt2\" typeof=\"mw:ExpandedAttrs\" data-parsoid='{\"stx\":\"html\",\"a\":{\"style\":\"&apos;color:red;&apos;\"},\"sa\":{\"style\":\"{{1x|&apos;color:red;&apos;}}\"},\"dsr\":[0,40,31,6]}' data-mw='{\"attribs\":[[{\"txt\":\"style\"},{\"html\":\"&lt;span about=\\\"#mwt1\\\" typeof=\\\"mw:Transclusion\\\" data-parsoid=&apos;{\\\"pi\\\":[[{\\\"k\\\":\\\"1\\\"}]],\\\"dsr\\\":[11,30,null,null]}&apos; data-mw=&apos;{\\\"parts\\\":[{\\\"template\\\":{\\\"target\\\":{\\\"wt\\\":\\\"1x\\\",\\\"href\\\":\\\"./Template:1x\\\"},\\\"params\\\":{\\\"1\\\":{\\\"wt\\\":\\\"&amp;apos;color:red;&amp;apos;\\\"}},\\\"i\\\":0}}]}&apos;>&apos;color:red;&apos;&lt;/span>\"}]]}'>foo</div>",
+        "wt2wt": "<div style=\"{{1x|'color:red;'}}\">foo</div>",
+        "html2wt": "<div style=\"color:red;\">foo</div>",
+        "selser [[4]]": "<div style={{1x|'color:red;'}}>st8w6k</div>",
+        "selser [[3]]": "<div style={{1x|'color:red;'}}></div>",
+        "selser [2]": "j1h7tb<div style={{1x|'color:red;'}}>foo</div>",
+        "selser [[2]]": "<div style={{1x|'color:red;'}}>1t5bf2jfoo</div>"
+    },
+    "Templates: HTML Tag: 3. Generation of HTML attr key and value": {
+        "wt2html": "<div style=\"'color:red;'\" about=\"#mwt3\" typeof=\"mw:ExpandedAttrs\" data-parsoid='{\"stx\":\"html\",\"a\":{\"style\":\"&apos;color:red;&apos;\"},\"sa\":{\"style\":\"{{1x|&apos;color:red;&apos;}}\"},\"dsr\":[0,47,38,6]}' data-mw='{\"attribs\":[[{\"txt\":\"style\",\"html\":\"&lt;span about=\\\"#mwt2\\\" typeof=\\\"mw:Transclusion\\\" data-parsoid=&apos;{\\\"pi\\\":[[{\\\"k\\\":\\\"1\\\"}]],\\\"dsr\\\":[5,17,null,null]}&apos; data-mw=&apos;{\\\"parts\\\":[{\\\"template\\\":{\\\"target\\\":{\\\"wt\\\":\\\"1x\\\",\\\"href\\\":\\\"./Template:1x\\\"},\\\"params\\\":{\\\"1\\\":{\\\"wt\\\":\\\"style\\\"}},\\\"i\\\":0}}]}&apos;>style&lt;/span>\"},{\"html\":\"&lt;span about=\\\"#mwt1\\\" typeof=\\\"mw:Transclusion\\\" data-parsoid=&apos;{\\\"pi\\\":[[{\\\"k\\\":\\\"1\\\"}]],\\\"dsr\\\":[18,37,null,null]}&apos; data-mw=&apos;{\\\"parts\\\":[{\\\"template\\\":{\\\"target\\\":{\\\"wt\\\":\\\"1x\\\",\\\"href\\\":\\\"./Template:1x\\\"},\\\"params\\\":{\\\"1\\\":{\\\"wt\\\":\\\"&amp;apos;color:red;&amp;apos;\\\"}},\\\"i\\\":0}}]}&apos;>&apos;color:red;&apos;&lt;/span>\"}]]}'>foo</div>",
+        "wt2wt": "<div {{1x|style}}=\"{{1x|'color:red;'}}\">foo</div>",
+        "html2wt": "<div style=\"color:red;\">foo</div>",
+        "selser [2]": "pdx0f1<div {{1x|style}}={{1x|'color:red;'}}>foo</div>",
+        "selser [[2]]": "<div {{1x|style}}={{1x|'color:red;'}}>or4lrdfoo</div>",
+        "selser [[3]]": "<div {{1x|style}}={{1x|'color:red;'}}></div>",
+        "selser [[4]]": "<div {{1x|style}}={{1x|'color:red;'}}>1olq5ql</div>"
+    },
+    "Templates: HTML Tag: 4. Generation of starting piece of HTML attr value": {
+        "html2wt": "<div title=\"This is a long title with just one piece templated\">foo</div>"
+    },
+    "Templates: HTML Tag: 5. Generation of middle piece of HTML attr value": {
+        "html2wt": "<div title=\"This is a long title with just one piece templated\">foo</div>"
+    },
+    "Templates: HTML Tag: 6. Generation of end piece of HTML attr value": {
+        "html2wt": "<div title=\"This is a long title with just one piece templated\">foo</div>"
+    },
+    "Templates: HTML Tag: 7. Generation of partial attribute key string": {
+        "html2wt": "<div style=\"color:red;\">foo</div>"
+    },
+    "Templates: HTML Tag: 8. Template-generated attribute (k=v)": {
+        "html2wt": "<div id=\"v1\">bar</div>"
+    },
+    "Templates: HTML Tag: 9. Multiple template-generated attributes": {
+        "wt2wt": "<div {{1x|1=id=\"v1\" title=\"foo\"}} title=\"foo\">bar</div>",
+        "html2wt": "<div id=\"v1\" title=\"foo\">bar</div>",
+        "selser [2]": "p24rfu<div {{1x|1=id=\"v1\" title=\"foo\"}}>bar</div>",
+        "selser [[4]]": "<div {{1x|1=id=\"v1\" title=\"foo\"}}>le9cq8</div>",
+        "selser [[2]]": "<div {{1x|1=id=\"v1\" title=\"foo\"}}>1bxu541bar</div>",
+        "selser [[3]]": "<div {{1x|1=id=\"v1\" title=\"foo\"}}></div>"
+    },
+    "Templates: Handle comments in parameter names (T69657)": {
+        "html2wt": "{{1x|1\n<!-- should be ignored -->=foo}}\n\n{{1x|<!-- should be ignored -->\n1=foo}}\n\n{{1x|1<!-- should be ignored -->=foo}}\n\n{{1x|<!-- should be ignored -->1=foo}}"
+    },
+    "Templates: Handle comments in the target": {
+        "wt2wt": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n{{1x<!-- should be ignored -->\n|foo}}\n\n{{1x<!-- should be ignored -->|foo}}\n\n{{1x|foo}}",
+        "html2html": "<p data-parsoid='{\"dsr\":[0,37,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[0,37,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\\n&lt;!-- should be ignored -->\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"foo\"}},\"i\":0}}]}'>foo</span></p>\n\n<p data-parsoid='{\"dsr\":[39,132,0,0]}'><span about=\"#mwt2\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[39,132,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\\n&lt;!-- should be ignored and spaces on next line should not trip us up (T147742) -->\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"foo\"}},\"i\":0}}]}'>foo</span></p>\n\n<p data-parsoid='{\"dsr\":[134,170,0,0]}'><span about=\"#mwt3\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[134,170,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x&lt;!-- should be ignored -->\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"foo\"}},\"i\":0}}]}'>foo</span></p>\n\n<p data-parsoid='{\"dsr\":[172,208,0,0]}'><span about=\"#mwt4\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[172,208,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x&lt;!-- should be ignored -->\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"foo\"}},\"i\":0}}]}'>foo</span></p>\n\n<p data-parsoid='{\"dsr\":[210,220,0,0]}'><span about=\"#mwt5\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[210,220,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"foo\"}},\"i\":0}}]}'>foo</span></p>",
+        "html2wt": "{{1x\n<!-- should be ignored -->|foo}}\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->|foo}}\n\n{{1x<!-- should be ignored -->|foo}}\n\n{{1x<!-- should be ignored -->|foo}}\n\n{{1x|foo}}",
+        "selser [0,0,0,0,0,3,1,2,0]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n{{1x<!-- should be ignored -->\n|foo}}\n\n{{1x<!-- should be ignored -->|foo}}\n\n11s4vri\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [0,3,2,2,0,0,0,2,0]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\nx9t199\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\njf19e9\n\n{{1x<!-- should be ignored -->\n|foo}}\n\n{{1x<!-- should be ignored -->|foo}}\n\ne3eyak\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [0,3,0,0,0,0,4,3,0]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n{{1x<!-- should be ignored -->\n|foo}}\n\n1or8ult\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [0,3,0,2,0,0,0,0,2]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n3kje4\n\n{{1x<!-- should be ignored -->\n|foo}}\n\n{{1x<!-- should be ignored -->|foo}}\n\nhjntaw\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [0,3,0,4,0,0,0,0,0]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n19mqg7x\n\n{{1x<!-- should be ignored -->\n|foo}}\n\n{{1x<!-- should be ignored -->|foo}}\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [0,0,2,0,1,3,0,0,0]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n7b24db\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n{{1x<!-- should be ignored -->\n|foo}}\n\n{{1x<!-- should be ignored -->|foo}}\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [0,0,0,3,0,2,4,4,0]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n{{1x<!-- should be ignored -->\n|foo}}\n\n1ja78u2\n\n1dx8rel\n\n16zh6f8\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [0,2,0,0,4,4,1,0,2]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n9y49hn\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n1ddrh7k\n\nusdnpp\n\n{{1x<!-- should be ignored -->|foo}}\n\nojmq1t\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [4,3,0,0,2,0,3,0,0]": "1mf1wb2\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n12ltey2\n\n{{1x<!-- should be ignored -->\n|foo}}\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [0,0,0,4,0,3,4,0,0]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n15kz7wx\n\n{{1x<!-- should be ignored -->\n|foo}}\n\nrrsz5e\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [0,2,3,4,3,0,1,0,0]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n1tk3qw5\n\n1hbje26\n\n{{1x<!-- should be ignored -->|foo}}\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [1,2,2,0,0,3,1,0,0]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n1vdnldk\n\nljxuak\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n{{1x<!-- should be ignored -->\n|foo}}\n\n{{1x<!-- should be ignored -->|foo}}\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [0,0,0,0,0,0,4,0,0]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n{{1x<!-- should be ignored -->\n|foo}}\n\nwikvcr\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [4,4,3,0,3,0,0,2,0]": "1io1y5h\n\nd6x522\n\n{{1x<!-- should be ignored -->|foo}}\n\n1yybzd6\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [3,0,1,0,1,0,0,4,0]": "\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n{{1x<!-- should be ignored -->\n|foo}}\n\n{{1x<!-- should be ignored -->|foo}}\n\n2bjd83\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [2,3,0,2,0,0,0,0,0]": "1p7jro6\n\n{{1x\n<!-- should be ignored -->\n|foo}}\n\n{{1x\n<!-- should be ignored and spaces on next line should not trip us up (T147742) -->\n  |foo}}\n\n1sfbaik\n\n{{1x<!-- should be ignored -->\n|foo}}\n\n{{1x<!-- should be ignored -->|foo}}\n\n{{<!-- should be ignored -->1x|foo}}",
+        "selser [0,0,4,0,0,2,0,0,0]": "{{1x\n<!-- should be ignored -->\n|foo}}\n\n10zfktk\n\n{{1x<!-- should be ignored -->\n|foo}}\n\nahtv70\n\n{{1x<!-- should be ignored -->|foo}}\n\n{{<!-- should be ignored -->1x|foo}}"
+    },
+    "Templates: Inline Text: 1. Multiple template uses": {
+        "html2wt": "Foobarbaz\n"
+    },
+    "Templates: Inline Text: 2. Back-to-back template uses": {
+        "html2wt": "Foobar\n"
+    },
+    "Templates: Lists: Multi-line list-items via templates": {
+        "html2wt": "* {{1x|a {{nonexistent|\nunused}}}}\n* {{1x|b {{nonexistent|\nunused}}}}"
+    },
+    "Templates: P-wrapping: 1a. Templates on consecutive lines": {
+        "html2wt": "Foo\nbar\n"
+    },
+    "Templates: P-wrapping: 1b. Templates on consecutive lines": {
+        "html2wt": "Foo\n\nbar\nbaz\n"
+    },
+    "Templates: P-wrapping: 1c. Templates on consecutive lines": {
+        "selser [0,0,0,4,2]": "{{1x|Foo}}\n{{1x|bar}}\n\ny6i2wq\n\nwhdbxd<div>baz</div>",
+        "selser [1,0,0,2,1]": "{{1x|Foo}}\n{{1x|bar}}\n\n1gf1ef7 <div data-foobar=\"lzr5vy\">baz</div>"
+    },
+    "Templates: Strip leading and trailing whitespace from named-param values": {
+        "html2wt": "a\n\nb\n\nc\n\n* d"
+    },
+    "Templates: Ugly nesting: 1. Quotes opened/closed across templates (1x)": {
+        "wt2html": "<p data-parsoid='{\"dsr\":[0,34,0,0]}'><i about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}],[{\"k\":\"1\"}],[{\"k\":\"1\"}]],\"dsr\":[0,34,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"&apos;&apos;a\"}},\"i\":0}},{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"b&apos;&apos;c&apos;&apos;d\"}},\"i\":1}},{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"&apos;&apos;e\"}},\"i\":2}}]}'>ab</i><span about=\"#mwt1\">c</span><i about=\"#mwt1\">d</i><span about=\"#mwt1\">e</span></p>",
+        "html2wt": "''ab''c''d''e\n"
+    },
+    "Templates: Ugly nesting: 4. Divs opened/closed across templates": {
+        "html2wt": "a<div>bc</div>de"
+    },
+    "Templates: Ugly templates: 3. newline-only template parameter": {
+        "html2wt": "foo \n"
+    },
+    "Templates: Ugly templates: 4. newline-only template parameter inconsistency": {
+        "html2html": "<span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[0,7,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"1x\",\"href\":\"./Template:1x\"},\"params\":{\"1\":{\"wt\":\"\"}},\"i\":0}}]}'></span>",
+        "html2wt": "{{1x|}}"
+    },
+    "Templates: Wiki Tables: 3. td-content via multiple templates": {
+        "html2wt": "{|\n|ab\n|}"
+    },
+    "Templates: Wiki Tables: 5. Templated tags, regular td-tags": {
+        "html2wt": "{|\n|foo\n|}"
+    },
+    "Templates: Wiki Tables: 6. Templated tags, templated td-tags": {
+        "html2wt": "{|\n|foo\n|}"
+    },
+    "Test the li-hack (a hack from Tidy days, but doesn't work as advertised with Remex)": {
+        "selser [[0,2,1,[3,3],3,0,0,3,2,[3]],0,3]": "*foo\n* v8yh25\n*<li>\n*{{1x|<li>templated li-hack}}\n**bar2* ksjd4q\n*<!--foo--><li>\n"
+    },
+    "Trailing newlines in a deep dom-subtree that ends a wikitext line should be migrated out": {
+        "wt2wt": "{|\n|<small>foo\n\nbar\n|}\n\n{|\n|<small>foo<small>\n|}",
+        "html2wt": "{|\n|<small>foo\n\nbar\n|}\n\n{|\n|<small>foo<small>\n|}",
+        "selser [2,4,2]": "1vhem8t\n{|\n|<small>foo\nbar\n|}\nh41874\n\n12z4z6q\n{|\n|<small>foo<small>\n|}",
+        "selser [[0,[[1],4]],3,[0,[[[[4,0]]],0]]]": "{|\n| data-foobar=\"1ue1gl4\" |<small>foo\nbar<!--1e5adh6-->\n|}\n{|\n|<small>q5va4q<small>\n|}",
+        "selser [2,0,3]": "16x02uj\n{|\n|<small>foo\nbar\n|}\n",
+        "selser [2,0,[2,[2,0]]]": "520cu8\n{|\n|<small>foo\nbar\n|}\n\n{|<!--1wcfyae-->\n<!--hzgi8f-->|<small>foo<small>\n|}"
+    },
+    "Transclusion of a child page": {
+        "html2wt": "Sibling article\n"
+    },
+    "Transclusion of a sibling page (one level up)": {
+        "html2wt": "Sibling article\n"
+    },
+    "Transclusion with a (stripped) fragment": {
+        "metadata": ""
+    },
+    "Un-closed <onlyinclude>": {
+        "html2wt": ""
+    },
+    "Unbalanced closing block tags break a list": {
+        "html2wt": "<div>\n* a\n</div>\n<div>\n* b\n</div>"
+    },
+    "Unbalanced closing wikitext block tags break a list": {
+        "html2wt": "<p>\n\n* a</p><p>\n\n* b</p>"
+    },
+    "Unbalanced includeonly and noinclude tags": {
+        "html2wt": "{|\n|a\n|b\n|c</includeonly>\n|d</includeonly></includeonly>\n|}"
+    },
+    "Verify that displaytitle encodes & to &amp; (T291985)": {
+        "metadata": ""
+    },
+    "Verify that displaytitle encodes &amp; to &amp; (T291985)": {
+        "metadata": ""
+    },
+    "Verify that displaytitle handles inline CSS styles (T28547) - accepted value": {
+        "metadata": ""
+    },
+    "Verify that displaytitle handles inline CSS styles (T28547) - rejected value": {
+        "metadata": ""
+    },
+    "Verify that displaytitle works (T24501) AllowDisplayTitle=false": {
+        "metadata": ""
+    },
+    "Verify that displaytitle works (T24501) AllowDisplayTitle=false no DISPLAYTITLE": {
+        "metadata": ""
+    },
+    "Verify that displaytitle works (T24501) RestrictDisplayTitle=false": {
+        "metadata": ""
+    },
+    "Verify that displaytitle works (T24501) RestrictDisplayTitle=true matching": {
+        "metadata": ""
+    },
+    "Verify that displaytitle works (T24501) RestrictDisplayTitle=true mismatch": {
+        "metadata": ""
+    },
+    "Verify that displaytitle works (T24501) no displaytitle": {
+        "metadata": ""
+    },
+    "Verify that without displaytitle the title encodes & to &amp; (T291985)": {
+        "metadata": ""
+    },
+    "anchorencode encodes like the TOC generator: (T20431)": {
+        "wt2wt": "===_ +:.3A%3A _ &&amp;]] x===\n{{anchorencode: _ +:.3A%3A _ &&amp;<nowiki>]] x</nowiki>}}\n\n__NOEDITSECTION__",
+        "html2html": "<h3 id=\"+:.3A%3A_&amp;&amp;]]_x\" data-parsoid='{\"dsr\":[0,31,3,3,-1,1]}'><span id=\".2B:.3A.253A_.26.26.5D.5D_x\" typeof=\"mw:FallbackId\" data-parsoid='{\"dsr\":[3,3,null,null]}'></span>_ +:.3A%3A _ &amp;<span typeof=\"mw:Entity\" data-parsoid='{\"src\":\"&amp;amp;\",\"srcContent\":\"&amp;\",\"dsr\":[18,23,null,null]}'>&amp;</span>]] x</h3>\n<p data-parsoid='{\"dsr\":[32,90,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[32,90,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"anchorencode: _ +:.3A%3A _ &amp;&amp;amp;&lt;nowiki>]] x&lt;/nowiki>\",\"function\":\"anchorencode\"},\"params\":{},\"i\":0}}]}'>+:.3A%253A_&amp;&amp;</span></p>\n<meta property=\"mw:PageProp/noeditsection\" data-parsoid='{\"src\":\"__NOEDITSECTION__\",\"magicSrc\":\"__NOEDITSECTION__\",\"dsr\":[91,108,null,null]}'/>\n",
+        "html2wt": "=== _ +:.3A%3A _ &&amp;]] x ===\n{{anchorencode: _ +:.3A%3A _ &&amp;<nowiki>]] x</nowiki>}}\n__NOEDITSECTION__\n",
+        "selser [1,0,0,0,0]": "===_ +:.3A%3A _ &&amp;]] x===\n{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\n__NOEDITSECTION__",
+        "selser [1,0,0,2,3]": "===_ +:.3A%3A _ &&amp;]] x===\n{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\n1busfv4\n",
+        "selser [[3,2,0,0],0,2,2,0]": "===674e0m_ +:.3A%3A _ &&amp;]] x===\n1uxwwk5\n\n{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\n2ki5gx\n\n__NOEDITSECTION__",
+        "selser [[1,0,0,0],4,0,4,4]": "===_ +:.3A%3A _ &&amp;]] x===\n1n0w36j\n\n{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\ni4v964\n\n1mag7ei",
+        "selser [1,3,0,2,2]": "===_ +:.3A%3A _ &&amp;]] x===\n{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\nmz97h0\n\n16n7md0__NOEDITSECTION__",
+        "selser [3,3,0,4,2]": "{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\n1gx0wfc\n\n1ni7h4x__NOEDITSECTION__",
+        "selser [[0,4,0,4],0,0,0,0]": "===1ab4izh&amp;etkt8f===\n{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\n__NOEDITSECTION__",
+        "selser [[2,0,0,3],0,0,0,1]": "===w9qa3d_ +:.3A%3A _ &&amp;===\n{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\n__NOEDITSECTION__",
+        "selser [2,2,3,0,0]": "19m5ghj\n\n===_ +:.3A%3A _ &&amp;]] x===\n1n9wtpj\n\n\n__NOEDITSECTION__",
+        "selser [[3,0,0,0],0,0,4,1]": "===_ +:.3A%3A _ &&amp;]] x===\n{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\n10kf59u__NOEDITSECTION__",
+        "selser [[3,4,0,4],0,2,0,4]": "===1kqzp1z&amp;1ge8m3h===\nkmshb2\n\n{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\n1pkszgx",
+        "selser [[4,3,0,0],0,0,2,2]": "===1l5xde5&amp;]] x===\n{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\n1d6b50c\n\nx6101s__NOEDITSECTION__",
+        "selser [2,2,2,4,0]": "ao0dof\n\n===_ +:.3A%3A _ &&amp;]] x===\niuybgc\n1i2v0q0\n\n{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\n1h85dah__NOEDITSECTION__",
+        "selser [4,4,0,0,0]": "5muylj\n\n133qwl0\n\n{{anchorencode: _ +:.3A%3A _ &&amp;]] x}}\n\n__NOEDITSECTION__"
+    },
+    "div with illegal double attributes": {
+        "wt2wt": "<div id=\"b\">HTML rocks</div>",
+        "html2wt": "<div id=\"b\">HTML rocks</div>",
+        "selser [2]": "mh76bk<div id=\"a\" id=\"b\">HTML rocks</div>",
+        "selser [[4]]": "<div id=\"a\" id=\"b\">2q019h</div>",
+        "selser [[3]]": "<div id=\"a\" id=\"b\"></div>",
+        "selser [[2]]": "<div id=\"a\" id=\"b\">j6zotpHTML rocks</div>"
+    },
+    "div with single-quoted attribute": {
+        "wt2wt": "<div id=\"rock\">HTML rocks</div>",
+        "html2wt": "<div id=\"rock\">HTML rocks</div>",
+        "selser [2]": "pky5rs<div id='rock'>HTML rocks</div>",
+        "selser [[2]]": "<div id='rock'>f3egylHTML rocks</div>",
+        "selser [[4]]": "<div id='rock'>ttkym7</div>",
+        "selser [[3]]": "<div id='rock'></div>"
+    },
+    "div with unquoted attribute": {
+        "wt2wt": "<div id=\"rock\">HTML rocks</div>",
+        "html2wt": "<div id=\"rock\">HTML rocks</div>",
+        "selser [2]": "gfvz7s<div id=rock>HTML rocks</div>",
+        "selser [[4]]": "<div id=rock>1mp0zbb</div>",
+        "selser [[3]]": "<div id=rock></div>",
+        "selser [[2]]": "<div id=rock>1n6014eHTML rocks</div>"
+    },
+    "message transform: magic variables": {
+        "wt2html": "<p data-parsoid='{\"dsr\":[0,12,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[]],\"dsr\":[0,12,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"SITENAME\",\"function\":\"sitename\"},\"params\":{},\"i\":0}}]}'>MediaWiki</span></p>",
+        "html2html": "<p data-parsoid='{\"dsr\":[0,9,0,0]}'>MediaWiki</p>",
+        "html2wt": "MediaWiki"
+    },
+    "message transform: should not transform wiki markup": {
+        "wt2html": "<p data-parsoid='{\"dsr\":[0,8,0,0]}'><i data-parsoid='{\"dsr\":[0,8,2,2]}'>test</i></p>",
+        "html2html": "<p data-parsoid='{\"dsr\":[0,25,0,0]}'><span typeof=\"mw:Nowiki\" data-parsoid='{\"dsr\":[0,25,8,9]}'>''test''</span></p>",
+        "html2wt": "<nowiki>''test''</nowiki>"
+    },
+    "multiple templates that are redirects": {
+        "metadata": ""
+    },
+    "new support for bdi element (T33817)": {
+        "html2html": "<p data-parsoid='{\"dsr\":[0,193,0,0]}'>ולדימיר לנין (ברוסית: <bdi lang=\"ru\" data-parsoid='{\"stx\":\"html\",\"dsr\":[39,87,15,6]}'>Владимир Ленин</bdi>, 24 באפריל 1870–22 בינואר 1924) הוא מנהיג פוליטי קומוניסטי רוסי.</p>",
+        "html2wt": "ולדימיר לנין (ברוסית: <bdi lang=\"ru\">Владимир Ленин</bdi>, 24 באפריל 1870–22 בינואר 1924) הוא מנהיג פוליטי קומוניסטי רוסי."
+    },
+    "text with character entity: eacute": {
+        "html2wt": "I always thought é was a cute letter.\n"
+    },
+    "{{#special:}} page name, known": {
+        "wt2html": "<p data-parsoid='{\"dsr\":[0,26,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[0,26,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"#special:Recentchanges\",\"function\":\"special\"},\"params\":{},\"i\":0}}]}'>Parser function implementation for pf_special missing in Parsoid.</span></p>",
+        "html2html": "<p data-parsoid='{\"dsr\":[0,26,0,0]}'><span about=\"#mwt1\" typeof=\"mw:Transclusion\" data-parsoid='{\"pi\":[[{\"k\":\"1\"}]],\"dsr\":[0,26,null,null]}' data-mw='{\"parts\":[{\"template\":{\"target\":{\"wt\":\"#special:Recentchanges\",\"function\":\"special\"},\"params\":{},\"i\":0}}]}'>Parser function implementation for pf_special missing in Parsoid.</span></p>"
+    }
+}

@@ -27,7 +27,12 @@ RUN { \
 		echo '	MaxConnectionsPerChild 500'; \
 		echo '</IfModule>'; \
 	} > /etc/apache2/mods-available/mpm_prefork.conf \
-	&& echo 'RedirectMatch 302 ^/$ /w/index.php' > /etc/apache2/conf-available/mw-root.conf \
+	&& { \
+		echo 'RewriteEngine On'; \
+		echo 'RewriteRule ^/?wiki(/.*)?$ %{DOCUMENT_ROOT}/w/index.php [L]'; \
+		echo 'RewriteRule ^/*$ %{DOCUMENT_ROOT}/w/index.php [L]'; \
+	} > /etc/apache2/conf-available/mw-root.conf \
+	&& a2enmod rewrite \
 	&& a2enconf mw-root
 
 COPY core /var/www/html/w
