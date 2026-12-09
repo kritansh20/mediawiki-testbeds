@@ -5,6 +5,8 @@ if ( !defined( 'MEDIAWIKI' ) ) {
 
 require_once "$IP/includes/PlatformSettings.php";
 
+$wgEnableJavaScriptTest = false;
+
 $wgSitename = "MediaWiki";
 $wgMetaNamespace = "Project";
 $wgScriptPath = "/w";
