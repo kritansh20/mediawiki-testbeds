@@ -27,13 +27,8 @@ RUN { \
 		echo '	MaxConnectionsPerChild 500'; \
 		echo '</IfModule>'; \
 	} > /etc/apache2/mods-available/mpm_prefork.conf \
-	&& { \
-		echo 'RewriteEngine On'; \
-		echo 'RewriteRule ^/?wiki(/.*)?$ %{DOCUMENT_ROOT}/w/index.php [L]'; \
-		echo 'RewriteRule ^/*$ %{DOCUMENT_ROOT}/w/index.php [L]'; \
-	} > /etc/apache2/conf-available/mw-root.conf \
 	&& a2enmod rewrite \
-	&& a2enconf mw-root
+	&& sed -i 's#</VirtualHost>#\tRewriteEngine On\n\tRewriteRule ^/?wiki(/.*)?$ /w/index.php [PT,L]\n\tRewriteRule ^/?$ /w/index.php [PT,L]\n</VirtualHost>#' /etc/apache2/sites-available/000-default.conf
 
 COPY core /var/www/html/w
 COPY docker/LocalSettings.php /var/www/html/w/LocalSettings.php
@@ -62,8 +57,7 @@ RUN set -eu; \
 		chown -R www-data:www-data images; \
 	fi; \
 	rm -rf /tmp/patches /tmp/state; \
-	su -s /bin/sh www-data -c 'php maintenance/run.php rebuildLocalisationCache --lang=en --force' \
-		|| echo 'localisation cache not prebuilt; the first request builds it'; \
+	su -s /bin/sh www-data -c 'php maintenance/run.php rebuildLocalisationCache --lang=en --force'; \
 	chmod +x /usr/local/bin/mw-entrypoint
 
 ENV VARIANT=${VARIANT}

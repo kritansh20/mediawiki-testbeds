@@ -90,6 +90,10 @@ $wgDiff3 = "/usr/bin/diff3";
 
 $wgJobRunRate = 1;
 
+$wgDebugLogGroups['exception'] = 'php://stderr';
+$wgDebugLogGroups['error'] = 'php://stderr';
+$wgDebugLogGroups['fatal'] = 'php://stderr';
+
 wfLoadSkin( 'Vector' );
 $wgDefaultSkin = 'vector-2022';
 
